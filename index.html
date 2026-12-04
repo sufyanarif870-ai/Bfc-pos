@@ -384,7 +384,76 @@
       header, .tabs, .status-strip, .no-print, button { display: none !important; }
       body { background: #fff; padding: 0; }
       .card, .closing-box { box-shadow: none; border: 1px solid #ccc; }
+    }/* Sirf order receipt print mein aaye, baqi sab hide ho */
+#order-receipt {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #order-receipt,
+  #order-receipt * {
+    visibility: visible !important;
+  }
+
+  #order-receipt {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+    box-sizing: border-box;
+    z-index: 99999;
+  }
+
+  .receipt-box {
+    max-width: 320px;
+    margin: 0 auto;
+    border: 1px dashed #000;
+    padding: 10px;
+  }
+
+  .receipt-header {
+    text-align: center;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin: 4px 0;
+  }
+
+  .receipt-items {
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+    padding: 6px 0;
+    margin: 8px 0;
+  }
+
+  .receipt-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 8px;
+  }
     }
+    
   </style>
 </head>
 <body>
@@ -597,7 +666,23 @@
       </div>
     </section>
   </main>
+<div id="order-receipt">
+  <div class="receipt-box">
+    <div class="receipt-header">
+      <div id="rcpt-shop" style="font-weight:bold;font-size:16px;">BFC Food Center — POS</div>
+      <div id="rcpt-address" style="font-size:11px;">J Area Korangi 5, Near Memon Institute, Karachi</div>
+      <div id="rcpt-meta" style="font-size:11px;margin-top:4px;"></div>
+    </div>
 
+    <div id="rcpt-items" class="receipt-items"></div>
+
+    <div class="receipt-total">
+      <span>Total Bill:</span>
+      <span id="rcpt-total">Rs. 0</span>
+    </div>
+  </div>
+</div>
+  
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -1338,6 +1423,67 @@
     renderAll();
     subscribeClients();
     subscribeOrdersForClient(selectedClientId);
+ function fillAndPrintOrderReceipt(orderData = {}) {
+  const shopEl = document.getElementById("rcpt-shop");
+  const addrEl = document.getElementById("rcpt-address");
+  const metaEl = document.getElementById("rcpt-meta");
+  const itemsEl = document.getElementById("rcpt-items");
+  const totalEl = document.getElementById("rcpt-total");
+
+  // Agar orderData nahi diya gaya to page ke existing text/values se utha lein
+  const hdrTitle = document.getElementById("hdrTitle")?.textContent?.trim() || "BFC Food Center — POS";
+  const hdrSub = document.getElementById("hdrSub")?.textContent?.trim() || "J Area Korangi 5, Near Memon Institute, Karachi";
+
+  if (shopEl) shopEl.textContent = orderData.shopName || hdrTitle;
+  if (addrEl) addrEl.textContent = orderData.address || hdrSub;
+
+  if (metaEl) {
+    const timeStr = new Date().toLocaleString();
+    metaEl.innerHTML = `
+      <div>Order: <b>${orderData.orderId || "Current"}</b></div>
+      <div>Setup: <b>${orderData.setup || "-"}</b> | Info: <b>${orderData.tableOrNote || "-"}</b></div>
+      <div>${timeStr}</div>
+    `;
+  }
+
+  const items = Array.isArray(orderData.items) ? orderData.items : [];
+  let computedTotal = Number(orderData.total);
+
+  if (itemsEl) {
+    if (items.length > 0) {
+      let sum = 0;
+      itemsEl.innerHTML = items
+        .map((item) => {
+          const qty = Number(item.qty || item.quantity || 1);
+          const price = Number(item.price || item.rate || 0);
+          const lineTotal = qty * price;
+          sum += lineTotal;
+          return `
+            <div class="receipt-row">
+              <span>${qty}x ${item.name || item.title || "Item"}</span>
+              <span>Rs. ${lineTotal.toLocaleString()}</span>
+            </div>
+          `;
+        })
+        .join("");
+      if (!Number.isFinite(computedTotal) || computedTotal === 0) {
+        computedTotal = sum;
+      }
+    } else {
+      itemsEl.innerHTML = `<div class="receipt-row"><span>Koi item add nahi hai</span><span>Rs. 0</span></div>`;
+      if (!Number.isFinite(computedTotal)) computedTotal = 0;
+    }
+  }
+
+  if (totalEl) {
+    totalEl.textContent = `Rs. ${Number(computedTotal || 0).toLocaleString()}`;
+  }
+
+  window.print();
+}
+
+window.fillAndPrintOrderReceipt = fillAndPrintOrderReceipt;
+
   </script>
 </body>
 </html>
