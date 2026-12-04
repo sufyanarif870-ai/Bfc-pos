@@ -1510,21 +1510,69 @@
 }
 
 window.fillAndPrintOrderReceipt = fillAndPrintOrderReceipt;
-const billEl = document.getElementById("billPreview");
-if (billEl) {
-  const syncReceptionBill = () => {
-    const raw = (billEl.textContent || "").trim();
-    if (!raw) return;
-    const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+(() => {
+  const nativePrint = window.print.bind(window);
+  let isHandlingPrint = false;
+  const LAST_ORDER_KEY = "sufidesk_placed_order_v2";
+
+  function calcTotal(items) {
+    if (!Array.isArray(items)) return 0;
+    return items.reduce((sum, item) => {
+      const qty = Number(item.qty ?? item.quantity ?? 1) || 1;
+      const price = Number(item.price ?? item.unitPrice ?? item.amount ?? 0) || 0;
+      return sum + qty * price;
+    }, 0);
+  }
+
+  function savePlacedOrder(data) {
+    if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
+    const total = Number(data.total) > 0 ? Number(data.total) : calcTotal(data.items);
+    const clean = {
+      orderId: data.orderId || data.id || window.currentOrderId || "ORD-LIVE",
+      setup: data.setup || document.querySelector("select")?.selectedOptions?.[0]?.textContent?.trim() || "SufiDesk",
+      tableOrNote: data.tableOrNote || data.table || data.note || "-",
+      items: data.items,
+      total
+    };
+    window.__lastPlacedOrder = clean;
+    try {
+      localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(clean));
+    } catch (_) {}
+  }
+
+  function getStoredOrder() {
+    if (window.__lastPlacedOrder && Array.isArray(window.__lastPlacedOrder.items) && window.__lastPlacedOrder.items.length > 0) {
+      return window.__lastPlacedOrder;
+    }
+    try {
+      const raw = localStorage.getItem(LAST_ORDER_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function scrapeOrderFromDom() {
+    const billText = (document.getElementById("billPreview")?.textContent || "").trim();
+    const sourceText = billText || (document.querySelector("main")?.innerText || document.body.innerText || "");
+    const lines = sourceText.split("\n").map((l) => l.trim()).filter(Boolean);
+
     const items = [];
-    let total = 0;
+    let detectedTotal = 0;
 
     for (const line of lines) {
+      if (/^(Print View|Save|Clear|Add|Menu|Orders|Kitchen Print|Reception Print|Place Order)/i.test(line)) continue;
+
       const totMatch = line.match(/(?:Total(?:\s*Bill)?|Grand\s*Total)\s*:?\s*(?:Rs\.?\s*)?([0-9,]+(?:\.[0-9]+)?)/i);
       if (totMatch) {
-        total = Math.max(total, Number(totMatch[1].replace(/,/g, "")));
+        detectedTotal = Math.max(detectedTotal, Number(totMatch[1].replace(/,/g, "")));
         continue;
       }
+
       const pMatch = line.match(/(?:Rs\.?\s*)?([0-9,]+(?:\.[0-9]+)?)\s*$/i);
       if (pMatch) {
         const amt = Number(pMatch[1].replace(/,/g, ""));
@@ -1540,24 +1588,58 @@ if (billEl) {
       }
     }
 
-    if (items.length > 0 || total > 0) {
-      window.latestReceptionOrder = {
-        orderId: window.currentOrderId || "ORD-REC",
-        setup: document.querySelector("select")?.selectedOptions?.[0]?.textContent?.trim() || "POS",
-        tableOrNote: "-",
-        items,
-        total: total || undefined
-      };
-    }
-  };
+    const total = detectedTotal > 0 ? detectedTotal : calcTotal(items);
+    return {
+      orderId: window.currentOrderId || "ORD-LIVE",
+      setup: document.querySelector("select")?.selectedOptions?.[0]?.textContent?.trim() || "SufiDesk",
+      tableOrNote: document.querySelector("input[type='text']")?.value || "-",
+      items,
+      total
+    };
+  }
 
-  syncReceptionBill();
-  new MutationObserver(syncReceptionBill).observe(billEl, {
-    childList: true,
-    characterData: true,
-    subtree: true
-  });
+  // Jab bhi order place/save button click ho, us waqt screen/DOM se order snapshot save kar lo
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, [role='button'], input[type='submit']");
+    if (!btn) return;
+    const label = (btn.innerText || btn.value || "").trim();
+    if (/place\s*order|submit\s*order|save\s*order|confirm\s*order/i.test(label)) {
+      const snap = scrapeOrderFromDom();
+      if (snap.items.length > 0 || snap.total > 0) {
+        savePlacedOrder(snap);
+      }
     }
+  }, true);
+
+  window.print = function () {
+    if (isHandlingPrint) {
+      nativePrint();
+      return;
+    }
+
+    const live = scrapeOrderFromDom();
+    if (live.items.length > 0 || live.total > 0) {
+      savePlacedOrder(live);
+    }
+
+    const bestOrder = (live.items.length > 0 || live.total > 0) ? live : (getStoredOrder() || live);
+
+    if (typeof window.fillAndPrintOrderReceipt === "function") {
+      isHandlingPrint = true;
+      try {
+        window.fillAndPrintOrderReceipt(bestOrder);
+        return;
+      } finally {
+        setTimeout(() => {
+          isHandlingPrint = false;
+        }, 300);
+      }
+    }
+
+    nativePrint();
+  };
+})();
+
     
   </script>
 </body>
