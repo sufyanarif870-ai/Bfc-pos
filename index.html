@@ -1510,7 +1510,55 @@
 }
 
 window.fillAndPrintOrderReceipt = fillAndPrintOrderReceipt;
+const billEl = document.getElementById("billPreview");
+if (billEl) {
+  const syncReceptionBill = () => {
+    const raw = (billEl.textContent || "").trim();
+    if (!raw) return;
+    const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+    const items = [];
+    let total = 0;
 
+    for (const line of lines) {
+      const totMatch = line.match(/(?:Total(?:\s*Bill)?|Grand\s*Total)\s*:?\s*(?:Rs\.?\s*)?([0-9,]+(?:\.[0-9]+)?)/i);
+      if (totMatch) {
+        total = Math.max(total, Number(totMatch[1].replace(/,/g, "")));
+        continue;
+      }
+      const pMatch = line.match(/(?:Rs\.?\s*)?([0-9,]+(?:\.[0-9]+)?)\s*$/i);
+      if (pMatch) {
+        const amt = Number(pMatch[1].replace(/,/g, ""));
+        const lbl = line.slice(0, pMatch.index).replace(/[-–:|]+$/, "").trim();
+        if (lbl && amt > 0) {
+          const qMatch = lbl.match(/^(\d+)\s*[x×]\s*(.+)$/i);
+          items.push({
+            name: qMatch ? qMatch[2].trim() : lbl,
+            qty: qMatch ? Number(qMatch[1]) : 1,
+            price: amt
+          });
+        }
+      }
+    }
+
+    if (items.length > 0 || total > 0) {
+      window.latestReceptionOrder = {
+        orderId: window.currentOrderId || "ORD-REC",
+        setup: document.querySelector("select")?.selectedOptions?.[0]?.textContent?.trim() || "POS",
+        tableOrNote: "-",
+        items,
+        total: total || undefined
+      };
+    }
+  };
+
+  syncReceptionBill();
+  new MutationObserver(syncReceptionBill).observe(billEl, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+    }
+    
   </script>
 </body>
 </html>
