@@ -1403,7 +1403,34 @@
       }
     });
 
-    document.getElementById("btnPrintPage").addEventListener("click", () => window.print());
+    document.getElementById("btnPrintPage").addEventListener("click", () => {
+  const domItems = [];
+  document.querySelectorAll("table tbody tr, .cart-item, .order-item").forEach((row) => {
+    const text = row.innerText.trim();
+    if (!text) return;
+    const priceMatch = text.match(/(?:Rs\.?\s*)?([0-9,]+(?:\.[0-9]+)?)\s*$/i);
+    const price = priceMatch ? Number(priceMatch[1].replace(/,/g, "")) : 0;
+    const namePart = priceMatch ? text.slice(0, priceMatch.index).trim() : text;
+    const qtyMatch = namePart.match(/^(\d+)\s*[x×]\s*(.+)$/i);
+    if (price > 0 || qtyMatch) {
+      domItems.push({
+        name: qtyMatch ? qtyMatch[2].trim() : namePart,
+        qty: qtyMatch ? Number(qtyMatch[1]) : 1,
+        price
+      });
+    }
+  });
+
+  const fallbackCart = window.cart || window.currentOrderItems || window.selectedItems || [];
+  const itemsToPrint = domItems.length > 0 ? domItems : fallbackCart;
+
+  fillAndPrintOrderReceipt({
+    orderId: window.currentOrderId || "ORD-LIVE",
+    setup: document.getElementById("clientSelect")?.selectedOptions?.[0]?.textContent?.trim() || "POS",
+    tableOrNote: document.getElementById("tableInput")?.value || document.getElementById("noteInput")?.value || "-",
+    items: itemsToPrint
+  });
+});
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
