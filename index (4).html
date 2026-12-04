@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <title>BFC POS & Subscription Platform</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #b91c1c;
+      --brand-dark: #991b1b;
+      --brand-soft: #fef2f2;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .top-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.2px; }
+    .brand p { font-size: 0.78rem; opacity: 0.92; }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input, textarea, button {
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    select, input, textarea {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    header select {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      min-width: 165px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.05s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+
+    .btn-light { background: #fff; color: var(--brand-dark); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-soft { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
+
+    .tabs {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .card h2 { font-size: 1.02rem; margin-bottom: 10px; }
+    .card h3 { font-size: 0.92rem; margin-bottom: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .setup-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cat-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--ink);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .cat-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .item-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+    }
+
+    .item-cat { font-size: 0.72rem; color: var(--brand); font-weight: 700; }
+    .item-name { font-size: 0.92rem; font-weight: 700; }
+    .item-ur { font-size: 0.8rem; color: var(--muted); }
+    .item-price { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.86rem;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .summary-total {
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding-top: 8px;
+      border-top: 2px solid var(--line);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .order-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--brand);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .b-new { background: var(--warn-bg); color: var(--warn); }
+    .b-prep { background: #dbeafe; color: #1d4ed8; }
+    .b-done { background: var(--ok-bg); color: var(--ok); }
+    .b-exp { background: var(--bad-bg); color: var(--bad); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .kpi .val { font-size: 1.2rem; font-weight: 800; margin-top: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .closing-box {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .closing-box h3 { color: #fde68a; margin-bottom: 10px; }
+    .closing-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.92rem;
+    }
+    .closing-grand {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .lock-banner {
+      background: var(--bad-bg);
+      border: 1px solid #fca5a5;
+      color: var(--bad);
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .status-strip {
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .tabs, .status-strip, .no-print, button { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card, .closing-box { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <h1 id="hdrTitle">BFC POS & Subscription Platform</h1>
+        <p id="hdrSub">J Area Korangi 5, Near Memon Institute, Karachi • Cloud Sync Ready</p>
+      </div>
+      <div class="controls-top">
+        <select id="clientSelect" title="Select Restaurant Client"></select>
+        <button class="btn-ghost" id="btnModeToggle" type="button">Subscription Admin</button>
+        <button class="btn-ghost" id="btnInstall" type="button">Install App</button>
+        <button class="btn-light" id="btnPrintPage" type="button">Print View</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="clientTabsBar">
+    <button class="tab-btn active" data-tab="orderTab" type="button">Order & Setups</button>
+    <button class="tab-btn" data-tab="receptionTab" type="button">Reception & Auto Print</button>
+    <button class="tab-btn" data-tab="reportsTab" type="button">Reports & Day Closing</button>
+  </nav>
+
+  <main class="container">
+    <div class="status-strip" id="syncStatusStrip">
+      <span id="cloudStatusText">Cloud: Connecting to Firestore (bfc-pos-1001)...</span>
+      <span id="modeBadgeText">View: Restaurant Client POS</span>
+    </div>
+
+    <div id="lockNotice" class="lock-banner hidden">
+      <h3>Subscription Expired / Locked</h3>
+      <p style="margin:6px 0 12px;">Is restaurant ki monthly subscription expire ya hold ho gayi hai. Bara-e-karam subscription renew karwayein taake POS dobara activate ho sakay.</p>
+      <button class="btn-primary" id="btnLockAdminLogin" type="button">Admin Login (Subscription Control)</button>
+    </div>
+
+    <!-- CLIENT TAB 1: ORDER & SETUPS -->
+    <section id="orderTab" class="tab-panel client-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Setup Select Karein</h2>
+          <div class="setup-pills" id="setupPills">
+            <button class="pill active" data-setup="FAMILY" type="button">Family Setup</button>
+            <button class="pill" data-setup="ONLINE" type="button">Online Setup</button>
+            <button class="pill" data-setup="CASH" type="button">Cash Counter</button>
+          </div>
+
+          <div id="tableFieldWrap" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <label style="font-size:0.84rem; font-weight:700;">
+              Table (1–15):
+              <select id="tableSelect" style="min-width:110px;"></select>
+            </label>
+            <label style="font-size:0.84rem; font-weight:700; flex:1; min-width:160px;">
+              Customer / Note:
+              <input id="orderNoteInput" type="text" placeholder="e.g. Kam mirch, family cabin..." style="width:100%; margin-top:4px;" />
+            </label>
+          </div>
+
+          <div class="cat-bar" id="catBar"></div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Cart & Place Order</h2>
+          <div id="cartItems"><p style="color:var(--muted); font-size:0.88rem;">Abhi koi item add nahi hua.</p></div>
+          <div class="summary-line"><span>Setup:</span><strong id="cartSetupLbl">FAMILY</strong></div>
+          <div class="summary-line"><span>Table / Info:</span><strong id="cartTableLbl">Table 1</strong></div>
+          <div class="summary-total"><span>Total Bill:</span><span id="cartTotalLbl">Rs. 0</span></div>
+          <div style="margin-top:12px; display:flex; gap:8px;">
+            <button class="btn-primary" id="btnPlaceOrder" style="flex:1;" type="button">Place Order & Auto Print</button>
+            <button class="btn-soft" id="btnClearCart" type="button">Clear</button>
+          </div>
+          <p id="orderFeedback" style="margin-top:8px; font-size:0.82rem; color:var(--ok); font-weight:700;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT TAB 2: RECEPTION & AUTO PRINT -->
+    <section id="receptionTab" class="tab-panel client-panel hidden">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <h2>Reception & Kitchen Orders (Live Sync + Auto Print)</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <label style="font-size:0.84rem; font-weight:700;">
+              <input type="checkbox" id="autoPrintToggle" checked /> Auto Print (KOT + Bill)
+            </label>
+            <select id="filterSetupSelect">
+              <option value="ALL">All Setups</option>
+              <option value="FAMILY">Family Setup</option>
+              <option value="ONLINE">Online Setup</option>
+              <option value="CASH">Cash Counter</option>
+            </select>
+          </div>
+        </div>
+        <div id="ordersList"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kitchen Print Slip (KOT)</h3>
+          <pre id="kotPreview" style="white-space:pre-wrap; font-family:monospace; font-size:0.82rem; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid var(--line);">Koi order select nahi hua.</pre>
+        </div>
+        <div class="card">
+          <h3>Reception Print Slip (Bill)</h3>
+          <pre id="billPreview" style="white-space:pre-wrap; font-family:monospace; font-size:0.82rem; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid var(--line);">Koi order select nahi hua.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT TAB 3: REPORTS & DAY CLOSING -->
+    <section id="reportsTab" class="tab-panel client-panel hidden">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Family Setup Sale</div><div class="val" id="kpiFamily">Rs. 0</div></div>
+        <div class="kpi"><div class="lbl">Online Setup Sale</div><div class="val" id="kpiOnline">Rs. 0</div></div>
+        <div class="kpi"><div class="lbl">Cash Counter Sale</div><div class="val" id="kpiCash">Rs. 0</div></div>
+        <div class="kpi"><div class="lbl">Total Orders</div><div class="val" id="kpiOrders">0</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Item-Wise Sales Report</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Qty Sold</th>
+                <th>Total Amount</th>
+              </tr>
+            </thead>
+            <tbody id="itemSalesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="closing-box">
+        <h3>End-of-Day Total Sales Summary (Restaurant Closing)</h3>
+        <div class="closing-row"><span>Family Setup Total:</span><span id="closeFamily">Rs. 0</span></div>
+        <div class="closing-row"><span>Online Setup Total:</span><span id="closeOnline">Rs. 0</span></div>
+        <div class="closing-row"><span>Cash Counter Total:</span><span id="closeCash">Rs. 0</span></div>
+        <div class="closing-row"><span>Total Items Sold:</span><span id="closeItems">0</span></div>
+        <div class="closing-row"><span>Total Orders Placed:</span><span id="closeOrders">0</span></div>
+        <div class="closing-grand"><span>GRAND TOTAL DAILY SALE:</span><span id="closeGrand">Rs. 0</span></div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-light" id="btnPrintClosing" type="button">Print Day Closing</button>
+          <button class="btn-warn" id="btnResetDay" type="button">New Day / Reset Orders</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW: SUBSCRIPTION CONTROL (ONLY FOR OWNER/ADMIN) -->
+    <section id="adminPanel" class="hidden">
+      <div id="adminLoginCard" class="card">
+        <h2>Subscription Admin Login (Sirf Aapke Liye)</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Firebase Authentication mein banaya gaya apna Admin Email & Password darj karein taake subscription panel open ho.
+        </p>
+        <form id="adminLoginForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+          <input id="adminEmailInput" type="email" placeholder="Admin Email" required />
+          <input id="adminPassInput" type="password" placeholder="Admin Password" required />
+          <button class="btn-primary" type="submit">Login to Subscription Panel</button>
+        </form>
+        <p id="adminAuthMsg" style="margin-top:8px; font-size:0.84rem; color:var(--bad); font-weight:700;"></p>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2>Master Subscription & Client Control</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-soft" id="btnBackToPos" type="button">Back to POS</button>
+            <button class="btn-warn" id="btnAdminLogout" type="button">Logout Admin</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Active Clients</div><div class="val" id="kpiActiveClients">0</div></div>
+          <div class="kpi"><div class="lbl">Monthly Revenue (MRR)</div><div class="val" id="kpiMrr">Rs. 0</div></div>
+          <div class="kpi"><div class="lbl">Expired / Locked</div><div class="val" id="kpiExpiredClients">0</div></div>
+        </div>
+
+        <div class="card">
+          <h2>Add New Restaurant Subscription</h2>
+          <form id="addClientForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
+            <input id="newRestName" type="text" placeholder="Restaurant Name" required />
+            <input id="newRestLoc" type="text" placeholder="Area / Branch" required />
+            <input id="newRestPhone" type="text" placeholder="WhatsApp / Phone" required />
+            <input id="newRestFee" type="number" placeholder="Monthly Fee (PKR)" min="500" value="5000" required />
+            <button class="btn-primary" type="submit">+ Add Client (30 Days)</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Subscribed Restaurants List</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Restaurant</th>
+                  <th>Phone</th>
+                  <th>Monthly Fee</th>
+                  <th>Expiry Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCqn6OslTMSjxU8oHbLwRDgmmFfWEJXGc8",
+      authDomain: "bfc-pos-1001.firebaseapp.com",
+      projectId: "bfc-pos-1001",
+      storageBucket: "bfc-pos-1001.firebasestorage.app",
+      messagingSenderId: "699193990141",
+      appId: "1:699193990141:web:0a8b9cc0632b1be9f8d794",
+      measurementId: "G-EC5EGWMX2W"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const STORAGE_KEY = "bfc_pos_cloud_cache_v1";
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const NL = String.fromCharCode(10);
+
+    const MENU_ITEMS = [
+      { id: "d1", cat: "Deals", name: "Deal 01 (Zinger + Roll + Fries/Drink)", ur: "ڈیل 01", price: 450 },
+      { id: "d2", cat: "Deals", name: "Deal 02 (Bar B.Q Roll + Chicken Roll)", ur: "ڈیل 02", price: 540 },
+      { id: "d3", cat: "Deals", name: "Deal 03 (Crispy Sandwich + Chicken Roll)", ur: "ڈیل 03", price: 450 },
+      { id: "d7", cat: "Deals", name: "Deal 07 (Beef Burger + Beef Drumstick)", ur: "ڈیل 07", price: 360 },
+      { id: "d12", cat: "Deals", name: "Deal 12 (Full Broast + Zinger + 1.5L Drink)", ur: "ڈیل 12", price: 2440 },
+      { id: "b1", cat: "Burgers", name: "Zinger Burger", ur: "زنگر برگر", price: 320 },
+      { id: "b2", cat: "Burgers", name: "Zinger Cheese Burger", ur: "زنگر چیز برگر", price: 370 },
+      { id: "b3", cat: "Burgers", name: "Chicken Burger", ur: "چکن برگر", price: 250 },
+      { id: "b4", cat: "Burgers", name: "Beef Burger", ur: "بیف برگر", price: 250 },
+      { id: "p1", cat: "Pizza", name: "Chicken Tikka Pizza (Regular)", ur: "چکن تکہ پیزا ریگولر", price: 700 },
+      { id: "p2", cat: "Pizza", name: "Chicken Tikka Pizza (Large)", ur: "چکن تکہ پیزا لارج", price: 1000 },
+      { id: "br1", cat: "Broast", name: "Quarter Broast (Chest / Leg)", ur: "کوارٹر بروسٹ", price: 330 },
+      { id: "br2", cat: "Broast", name: "Half Broast", ur: "ہاف بروسٹ", price: 700 },
+      { id: "br3", cat: "Broast", name: "Full Broast", ur: "فل بروسٹ", price: 1350 },
+      { id: "r1", cat: "Rolls", name: "Chicken Mayo Roll", ur: "چکن مایو رول", price: 210 },
+      { id: "r2", cat: "Rolls", name: "Zinger Roll", ur: "زنگر رول", price: 240 },
+      { id: "k1", cat: "Karahi & BBQ", name: "Chicken Karahi Full", ur: "چکن کڑاہی فل", price: 2000 },
+      { id: "k2", cat: "Karahi & BBQ", name: "Chicken Karahi Half", ur: "چکن کڑاہی ہاف", price: 1100 },
+      { id: "k3", cat: "Karahi & BBQ", name: "Seekh Kabab (4 Pcs)", ur: "سیخ کباب", price: 380 },
+      { id: "e1", cat: "Fries & Drinks", name: "Regular Fries", ur: "ریگولر فرائز", price: 150 },
+      { id: "e2", cat: "Fries & Drinks", name: "Cold Drink (300ml)", ur: "کولڈ ڈرنک", price: 100 }
+    ];
+
+    function getSeedClients() {
+      const now = Date.now();
+      return [
+        {
+          id: "bfc-karachi",
+          name: "BFC Food Center",
+          location: "J Area Korangi 5, Near Memon Institute, Karachi",
+          phone: "0317-7722667",
+          monthlyFee: 6000,
+          status: "ACTIVE",
+          expiresAt: now + 30 * DAY_MS
+        },
+        {
+          id: "demo-bbq",
+          name: "Al-Madina BBQ & Grill",
+          location: "Landhi Town, Karachi",
+          phone: "0300-1234567",
+          monthlyFee: 5000,
+          status: "ACTIVE",
+          expiresAt: now + 15 * DAY_MS
+        }
+      ];
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const lockedClientParam = params.get("client");
+    const startAdminParam = params.get("admin") === "1" || window.location.hash === "#admin";
+
+    let clients = getSeedClients();
+    let selectedClientId = lockedClientParam || localStorage.getItem(STORAGE_KEY + "_client") || "bfc-karachi";
+    let orders = [];
+    let currentSetup = "FAMILY";
+    let currentCat = "All";
+    let cart = [];
+    let selectedOrderId = null;
+    let isAdminView = startAdminParam;
+    let adminUser = null;
+    let unsubOrders = null;
+    let deferredInstallPrompt = null;
+
+    function fmtRs(n) {
+      return "Rs. " + Number(n || 0).toLocaleString();
+    }
+
+    function getClient() {
+      return clients.find(c => c.id === selectedClientId) || clients[0];
+    }
+
+    function isClientLocked(client) {
+      if (!client) return false;
+      return client.status === "LOCKED" || Date.now() > Number(client.expiresAt || 0);
+    }
+
+    function setCloudStatus(text, isOk = true) {
+      const el = document.getElementById("cloudStatusText");
+      el.textContent = text;
+      el.style.color = isOk ? "var(--ok)" : "var(--warn)";
+      el.style.fontWeight = "700";
+    }
+
+    async function seedDefaultClientsIfEmpty(snapshotDocs) {
+      if (snapshotDocs.length > 0) return;
+      for (const c of getSeedClients()) {
+        await setDoc(doc(db, "clients", c.id), c, { merge: true });
+      }
+    }
+
+    function subscribeClients() {
+      onSnapshot(
+        collection(db, "clients"),
+        async (snap) => {
+          setCloudStatus("Cloud: Firestore Live Connected (bfc-pos-1001)", true);
+          if (snap.empty) {
+            await seedDefaultClientsIfEmpty([]);
+            return;
+          }
+          clients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (!lockedClientParam && !clients.some(c => c.id === selectedClientId)) {
+            selectedClientId = clients[0].id;
+          }
+          subscribeOrdersForClient(selectedClientId);
+          renderAll();
+        },
+        (err) => {
+          setCloudStatus("Cloud Warning: Firestore rules check karein (" + err.code + ")", false);
+          renderAll();
+        }
+      );
+    }
+
+    function subscribeOrdersForClient(clientId) {
+      if (unsubOrders) {
+        unsubOrders();
+        unsubOrders = null;
+      }
+      const q = query(collection(db, "clients", clientId, "orders"), orderBy("createdAt", "desc"));
+      unsubOrders = onSnapshot(
+        q,
+        (snap) => {
+          orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderOrders();
+          renderReports();
+        },
+        () => {
+          orders = [];
+          renderOrders();
+          renderReports();
+        }
+      );
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      adminUser = user;
+      renderAdminPanel();
+    });
+
+    function renderAll() {
+      const client = getClient();
+      const locked = isClientLocked(client);
+
+      document.getElementById("hdrTitle").textContent = `${client.name} — POS`;
+      document.getElementById("hdrSub").textContent = `${client.location} • ${client.phone}`;
+
+      const clientSel = document.getElementById("clientSelect");
+      clientSel.innerHTML = clients.map(c =>
+        `<option value="${c.id}" ${c.id === client.id ? "selected" : ""}>${c.name}</option>`
+      ).join("");
+      clientSel.disabled = Boolean(lockedClientParam);
+
+      const tableSel = document.getElementById("tableSelect");
+      if (!tableSel.options.length) {
+        tableSel.innerHTML = Array.from({ length: 15 }, (_, i) =>
+          `<option value="Table ${i + 1}">Table ${i + 1}</option>`
+        ).join("");
+      }
+
+      document.getElementById("modeBadgeText").textContent = isAdminView
+        ? "View: Subscription Admin Control"
+        : `View: Client POS (${client.name})`;
+
+      document.getElementById("clientTabsBar").classList.toggle("hidden", isAdminView);
+      document.querySelectorAll(".client-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("adminPanel").classList.toggle("hidden", !isAdminView);
+
+      if (!isAdminView) {
+        document.getElementById("lockNotice").classList.toggle("hidden", !locked);
+        if (!locked) {
+          const activeTabBtn = document.querySelector(".tab-btn.active") || document.querySelector(".tab-btn");
+          document.getElementById(activeTabBtn.dataset.tab).classList.remove("hidden");
+        }
+      } else {
+        document.getElementById("lockNotice").classList.add("hidden");
+        renderAdminPanel();
+      }
+
+      document.getElementById("tableFieldWrap").classList.toggle("hidden", currentSetup !== "FAMILY");
+      renderCategories();
+      renderMenu();
+      renderCart();
+      renderOrders();
+      renderReports();
+    }
+
+    function renderAdminPanel() {
+      if (!isAdminView) return;
+      const loggedIn = Boolean(adminUser);
+      document.getElementById("adminLoginCard").classList.toggle("hidden", loggedIn);
+      document.getElementById("adminDashboard").classList.toggle("hidden", !loggedIn);
+      if (loggedIn) {
+        renderSubscriptions();
+      }
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(MENU_ITEMS.map(m => m.cat))];
+      const bar = document.getElementById("catBar");
+      bar.innerHTML = cats.map(cat =>
+        `<button class="cat-btn ${cat === currentCat ? "active" : ""}" data-cat="${cat}" type="button">${cat}</button>`
+      ).join("");
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const list = currentCat === "All" ? MENU_ITEMS : MENU_ITEMS.filter(m => m.cat === currentCat);
+      grid.innerHTML = list.map(item => `
+        <div class="item-card">
+          <div>
+            <div class="item-cat">${item.cat}</div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-ur">${item.ur}</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="item-price">${fmtRs(item.price)}</span>
+            <button class="btn-primary" data-add="${item.id}" type="button">+ Add</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById("cartItems");
+      const tableVal = currentSetup === "FAMILY"
+        ? document.getElementById("tableSelect").value
+        : (currentSetup === "ONLINE" ? "Online Order" : "Cash Counter");
+
+      document.getElementById("cartSetupLbl").textContent = currentSetup;
+      document.getElementById("cartTableLbl").textContent = tableVal;
+
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">Abhi koi item add nahi hua.</p>`;
+        document.getElementById("cartTotalLbl").textContent = fmtRs(0);
+        return;
+      }
+
+      let total = 0;
+      wrap.innerHTML = cart.map(row => {
+        const sub = row.price * row.qty;
+        total += sub;
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:700;">${row.name}</div>
+              <div style="font-size:0.78rem; color:var(--muted);">${fmtRs(row.price)} each</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" data-dec="${row.id}" type="button">-</button>
+              <strong>${row.qty}</strong>
+              <button class="qty-btn" data-inc="${row.id}" type="button">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotalLbl").textContent = fmtRs(total);
+    }
+
+    function buildSlips(order, client) {
+      const total = (order.items || []).reduce((s, i) => s + i.price * i.qty, 0);
+      const lines = (order.items || []).map(i => `${i.qty}x ${i.name} - ${fmtRs(i.price * i.qty)}`).join(NL);
+      const kot = [
+        "=== KITCHEN ORDER TICKET (KOT) ===",
+        `Restaurant: ${client.name}`,
+        `Order #: ${order.orderCode || order.id} | Time: ${order.time || ""}`,
+        `Setup: ${order.setup} | ${order.table}`,
+        order.note ? `Note: ${order.note}` : "",
+        "----------------------------------",
+        ...(order.items || []).map(i => `[${i.qty}] ${i.name}`),
+        "=================================="
+      ].filter(Boolean).join(NL);
+
+      const bill = [
+        "=== RECEPTION / CUSTOMER BILL ===",
+        `${client.name}`,
+        `${client.location}`,
+        `Order #: ${order.orderCode || order.id} | ${order.time || ""}`,
+        `Setup: ${order.setup} | ${order.table}`,
+        "----------------------------------",
+        lines,
+        "----------------------------------",
+        `TOTAL BILL: ${fmtRs(total)}`,
+        "Thank you for visiting!"
+      ].join(NL);
+
+      return { kot, bill };
+    }
+
+    function renderOrders() {
+      const client = getClient();
+      const filter = document.getElementById("filterSetupSelect").value;
+      const filtered = orders.filter(o => filter === "ALL" || o.setup === filter);
+      const listEl = document.getElementById("ordersList");
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p style="color:var(--muted);">Is setup mein abhi koi order nahi hai.</p>`;
+        document.getElementById("kotPreview").textContent = "Koi order select nahi hua.";
+        document.getElementById("billPreview").textContent = "Koi order select nahi hua.";
+        return;
+      }
+
+      if (!selectedOrderId || !filtered.some(o => o.id === selectedOrderId)) {
+        selectedOrderId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map(o => {
+        const total = (o.items || []).reduce((s, i) => s + i.price * i.qty, 0);
+        const badgeClass = o.status === "COMPLETED" ? "b-done" : (o.status === "PREPARING" ? "b-prep" : "b-new");
+        return `
+          <div class="order-card" data-select-order="${o.id}">
+            <div class="order-head">
+              <div>
+                <strong>${o.orderCode || o.id}</strong> • <span class="badge b-new">${o.setup}</span> • <strong>${o.table}</strong>
+                <span style="color:var(--muted);">(${o.time || ""})</span>
+              </div>
+              <div>
+                <span class="badge ${badgeClass}">${o.status}</span>
+                <strong style="margin-left:6px;">${fmtRs(total)}</strong>
+              </div>
+            </div>
+            <div style="font-size:0.84rem; margin-bottom:8px;">
+              ${(o.items || []).map(i => `${i.qty}x ${i.name}`).join(", ")}
+              ${o.note ? `<div style="color:var(--warn); font-size:0.78rem;">Note: ${o.note}</div>` : ""}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-soft" data-status="${o.id}:PREPARING" type="button">Preparing</button>
+              <button class="btn-ok" data-status="${o.id}:COMPLETED" type="button">Complete</button>
+              <button class="btn-primary" data-print-order="${o.id}" type="button">Print KOT + Bill</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const activeOrder = filtered.find(o => o.id === selectedOrderId) || filtered[0];
+      const slips = buildSlips(activeOrder, client);
+      document.getElementById("kotPreview").textContent = slips.kot;
+      document.getElementById("billPreview").textContent = slips.bill;
+    }
+
+    function renderReports() {
+      let fam = 0, onl = 0, cash = 0, totalItems = 0;
+      const itemMap = new Map();
+
+      orders.forEach(o => {
+        const orderSum = (o.items || []).reduce((s, i) => s + i.price * i.qty, 0);
+        if (o.setup === "FAMILY") fam += orderSum;
+        else if (o.setup === "ONLINE") onl += orderSum;
+        else if (o.setup === "CASH") cash += orderSum;
+
+        (o.items || []).forEach(it => {
+          totalItems += it.qty;
+          const prev = itemMap.get(it.id) || { id: it.id, name: it.name, qty: 0, amount: 0 };
+          prev.qty += it.qty;
+          prev.amount += it.price * it.qty;
+          itemMap.set(it.id, prev);
+        });
+      });
+
+      const grand = fam + onl + cash;
+      document.getElementById("kpiFamily").textContent = fmtRs(fam);
+      document.getElementById("kpiOnline").textContent = fmtRs(onl);
+      document.getElementById("kpiCash").textContent = fmtRs(cash);
+      document.getElementById("kpiOrders").textContent = String(orders.length);
+
+      document.getElementById("closeFamily").textContent = fmtRs(fam);
+      document.getElementById("closeOnline").textContent = fmtRs(onl);
+      document.getElementById("closeCash").textContent = fmtRs(cash);
+      document.getElementById("closeItems").textContent = String(totalItems);
+      document.getElementById("closeOrders").textContent = String(orders.length);
+      document.getElementById("closeGrand").textContent = fmtRs(grand);
+
+      const rows = [...itemMap.values()].sort((a, b) => b.amount - a.amount);
+      const tbody = document.getElementById("itemSalesBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Abhi koi sale record nahi hai.</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map(r => {
+          const menuObj = MENU_ITEMS.find(m => m.id === r.id);
+          return `
+            <tr>
+              <td><strong>${r.name}</strong></td>
+              <td>${menuObj ? menuObj.cat : "General"}</td>
+              <td>${r.qty}</td>
+              <td><strong>${fmtRs(r.amount)}</strong></td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderSubscriptions() {
+      const now = Date.now();
+      let activeCount = 0, expiredCount = 0, mrr = 0;
+
+      const tbody = document.getElementById("subTableBody");
+      tbody.innerHTML = clients.map(c => {
+        const expMs = Number(c.expiresAt || 0);
+        const expired = now > expMs;
+        const statusLabel = c.status === "LOCKED" ? "LOCKED" : (expired ? "EXPIRED" : "ACTIVE");
+        if (statusLabel === "ACTIVE") {
+          activeCount++;
+          mrr += Number(c.monthlyFee || 0);
+        } else {
+          expiredCount++;
+        }
+        const expDate = expMs ? new Date(expMs).toLocaleDateString() : "-";
+        const shareUrl = `${window.location.origin}${window.location.pathname}?client=${encodeURIComponent(c.id)}`;
+        return `
+          <tr>
+            <td>
+              <strong>${c.name}</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">${c.location}</div>
+              <div style="font-size:0.74rem; color:#1d4ed8; word-break:break-all;">Client Link: ${shareUrl}</div>
+            </td>
+            <td>${c.phone}</td>
+            <td>${fmtRs(c.monthlyFee)}</td>
+            <td>${expDate}</td>
+            <td><span class="badge ${statusLabel === "ACTIVE" ? "b-done" : "b-exp"}">${statusLabel}</span></td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-ok" data-renew="${c.id}" type="button">+30 Days Renew</button>
+              <button class="btn-soft" data-toggle-lock="${c.id}" type="button">${c.status === "LOCKED" ? "Unlock" : "Lock"}</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("kpiActiveClients").textContent = String(activeCount);
+      document.getElementById("kpiMrr").textContent = fmtRs(mrr);
+      document.getElementById("kpiExpiredClients").textContent = String(expiredCount);
+    }
+
+    // Navigation & Mode Events
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAll();
+      });
+    });
+
+    document.getElementById("btnModeToggle").addEventListener("click", () => {
+      isAdminView = !isAdminView;
+      renderAll();
+    });
+
+    document.getElementById("btnLockAdminLogin").addEventListener("click", () => {
+      isAdminView = true;
+      renderAll();
+    });
+
+    document.getElementById("btnBackToPos").addEventListener("click", () => {
+      isAdminView = false;
+      renderAll();
+    });
+
+    document.getElementById("clientSelect").addEventListener("change", (e) => {
+      if (lockedClientParam) return;
+      selectedClientId = e.target.value;
+      localStorage.setItem(STORAGE_KEY + "_client", selectedClientId);
+      cart = [];
+      subscribeOrdersForClient(selectedClientId);
+      renderAll();
+    });
+
+    document.querySelectorAll("#setupPills .pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#setupPills .pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentSetup = pill.dataset.setup;
+        renderAll();
+      });
+    });
+
+    document.getElementById("tableSelect").addEventListener("change", renderCart);
+
+    document.getElementById("catBar").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      currentCat = btn.dataset.cat;
+      renderCategories();
+      renderMenu();
+    });
+
+    document.getElementById("menuGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      const item = MENU_ITEMS.find(m => m.id === btn.dataset.add);
+      if (!item) return;
+      const existing = cart.find(c => c.id === item.id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      document.getElementById("orderFeedback").textContent = "";
+      renderCart();
+    });
+
+    document.getElementById("cartItems").addEventListener("click", (e) => {
+      const inc = e.target.closest("[data-inc]");
+      const dec = e.target.closest("[data-dec]");
+      if (inc) {
+        const row = cart.find(c => c.id === inc.dataset.inc);
+        if (row) row.qty += 1;
+        renderCart();
+      }
+      if (dec) {
+        const idx = cart.findIndex(c => c.id === dec.dataset.dec);
+        if (idx > -1) {
+          cart[idx].qty -= 1;
+          if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+    });
+
+    document.getElementById("btnClearCart").addEventListener("click", () => {
+      cart = [];
+      document.getElementById("orderFeedback").textContent = "";
+      renderCart();
+    });
+
+    document.getElementById("btnPlaceOrder").addEventListener("click", async () => {
+      const client = getClient();
+      if (isClientLocked(client)) {
+        alert("Subscription expire/locked hai.");
+        return;
+      }
+      if (!cart.length) {
+        alert("Pehle cart mein item add karein.");
+        return;
+      }
+
+      const now = Date.now();
+      const orderId = "ORD-" + now.toString().slice(-6);
+      const tableVal = currentSetup === "FAMILY"
+        ? document.getElementById("tableSelect").value
+        : (currentSetup === "ONLINE" ? "Online Order" : "Cash Counter");
+      const noteVal = document.getElementById("orderNoteInput").value.trim();
+
+      const newOrder = {
+        orderCode: orderId,
+        setup: currentSetup,
+        table: tableVal,
+        note: noteVal,
+        status: "NEW",
+        time: new Date(now).toLocaleTimeString(),
+        createdAt: now,
+        items: cart.map(c => ({ ...c }))
+      };
+
+      selectedOrderId = orderId;
+      cart = [];
+      document.getElementById("orderNoteInput").value = "";
+      renderCart();
+
+      try {
+        await setDoc(doc(db, "clients", client.id, "orders", orderId), newOrder);
+        document.getElementById("orderFeedback").textContent =
+          `Order ${orderId} (${newOrder.setup}) live database mein save ho gaya!`;
+      } catch (err) {
+        orders.unshift({ id: orderId, ...newOrder });
+        renderOrders();
+        renderReports();
+        document.getElementById("orderFeedback").textContent =
+          `Order ${orderId} local view mein add hua (Firestore error: ${err.code}).`;
+      }
+
+      if (document.getElementById("autoPrintToggle").checked) {
+        window.print();
+      }
+    });
+
+    document.getElementById("filterSetupSelect").addEventListener("change", renderOrders);
+
+    document.getElementById("ordersList").addEventListener("click", async (e) => {
+      const statusBtn = e.target.closest("[data-status]");
+      const printBtn = e.target.closest("[data-print-order]");
+      const card = e.target.closest("[data-select-order]");
+      const client = getClient();
+
+      if (statusBtn) {
+        const [oid, st] = statusBtn.dataset.status.split(":");
+        try {
+          await updateDoc(doc(db, "clients", client.id, "orders", oid), { status: st });
+        } catch {
+          const target = orders.find(o => o.id === oid);
+          if (target) { target.status = st; renderOrders(); }
+        }
+        return;
+      }
+
+      if (printBtn) {
+        selectedOrderId = printBtn.dataset.printOrder;
+        renderOrders();
+        window.print();
+        return;
+      }
+
+      if (card) {
+        selectedOrderId = card.dataset.selectOrder;
+        renderOrders();
+      }
+    });
+
+    document.getElementById("btnPrintClosing").addEventListener("click", () => window.print());
+
+    document.getElementById("btnResetDay").addEventListener("click", async () => {
+      if (!confirm("Kya aap is restaurant ke aaj ke tamam orders clear kar ke naya din shuru karna chahte hain?")) return;
+      const client = getClient();
+      for (const o of orders) {
+        try {
+          await deleteDoc(doc(db, "clients", client.id, "orders", o.id));
+        } catch {}
+      }
+      orders = [];
+      renderOrders();
+      renderReports();
+    });
+
+    // Admin Auth & Subscription Management
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value;
+      const msgEl = document.getElementById("adminAuthMsg");
+      msgEl.textContent = "Logging in...";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        msgEl.textContent = "";
+      } catch (err) {
+        msgEl.textContent = "Login failed: " + err.message;
+      }
+    });
+
+    document.getElementById("btnAdminLogout").addEventListener("click", async () => {
+      await signOut(auth);
+      isAdminView = false;
+      renderAll();
+    });
+
+    document.getElementById("addClientForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!adminUser) {
+        alert("Pehle Admin Login karein.");
+        return;
+      }
+      const name = document.getElementById("newRestName").value.trim();
+      const loc = document.getElementById("newRestLoc").value.trim();
+      const phone = document.getElementById("newRestPhone").value.trim();
+      const fee = Number(document.getElementById("newRestFee").value || 5000);
+      if (!name || !loc || !phone) return;
+
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
+      const newClient = {
+        id,
+        name,
+        location: loc,
+        phone,
+        monthlyFee: fee,
+        status: "ACTIVE",
+        expiresAt: Date.now() + 30 * DAY_MS
+      };
+
+      await setDoc(doc(db, "clients", id), newClient);
+      e.target.reset();
+      document.getElementById("newRestFee").value = "5000";
+    });
+
+    document.getElementById("subTableBody").addEventListener("click", async (e) => {
+      if (!adminUser) return;
+      const renewBtn = e.target.closest("[data-renew]");
+      const lockBtn = e.target.closest("[data-toggle-lock]");
+
+      if (renewBtn) {
+        const c = clients.find(x => x.id === renewBtn.dataset.renew);
+        if (c) {
+          const base = Math.max(Date.now(), Number(c.expiresAt || 0));
+          await updateDoc(doc(db, "clients", c.id), {
+            expiresAt: base + 30 * DAY_MS,
+            status: "ACTIVE"
+          });
+        }
+      }
+
+      if (lockBtn) {
+        const c = clients.find(x => x.id === lockBtn.dataset.toggleLock);
+        if (c) {
+          const nextStatus = c.status === "LOCKED" ? "ACTIVE" : "LOCKED";
+          await updateDoc(doc(db, "clients", c.id), { status: nextStatus });
+        }
+      }
+    });
+
+    document.getElementById("btnPrintPage").addEventListener("click", () => window.print());
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    document.getElementById("btnInstall").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        alert("Chrome mein upar 3 dots (⋮) par tap karein aur 'Add to Home screen' ya 'Install app' select karein.");
+      }
+    });
+
+    renderAll();
+    subscribeClients();
+    subscribeOrdersForClient(selectedClientId);
+  </script>
+</body>
+</html>
