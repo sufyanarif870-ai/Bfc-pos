@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#b91c1c" />
   <title>BFC POS & Subscription Platform</title>
+  <link rel="manifest" href="manifest.json" />
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -1639,13 +1647,14 @@ window.fillAndPrintOrderReceipt = fillAndPrintOrderReceipt;
     nativePrint();
   };
 })();
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
     
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
   </script>
+  
 </body>
 </html>
