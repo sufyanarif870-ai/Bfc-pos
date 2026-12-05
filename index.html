@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#b91c1c" />
   <title>BFC POS & Subscription Platform</title>
   <link rel="manifest" href="manifest.json" />
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    });
-  }
-</script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -47,7 +47,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
 
     .top-bar {
@@ -101,7 +101,7 @@
     button:active { transform: scale(0.98); }
 
     .btn-light { background: #fff; color: var(--brand-dark); }
-    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
     .btn-primary { background: var(--brand); color: #fff; }
     .btn-primary:hover { background: var(--brand-dark); }
     .btn-ok { background: var(--ok); color: #fff; }
@@ -227,7 +227,6 @@
 
     .item-cat { font-size: 0.72rem; color: var(--brand); font-weight: 700; }
     .item-name { font-size: 0.92rem; font-weight: 700; }
-    .item-ur { font-size: 0.8rem; color: var(--muted); }
     .item-price { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
 
     .cart-row {
@@ -301,7 +300,6 @@
     .b-new { background: var(--warn-bg); color: var(--warn); }
     .b-prep { background: #dbeafe; color: #1d4ed8; }
     .b-done { background: var(--ok-bg); color: var(--ok); }
-    .b-exp { background: var(--bad-bg); color: var(--bad); }
 
     .kpi-grid {
       display: grid;
@@ -351,7 +349,7 @@
       display: flex;
       justify-content: space-between;
       padding: 6px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.92rem;
     }
     .closing-grand {
@@ -361,16 +359,6 @@
       font-size: 1.15rem;
       font-weight: 800;
       color: #4ade80;
-    }
-
-    .lock-banner {
-      background: var(--bad-bg);
-      border: 1px solid #fca5a5;
-      color: var(--bad);
-      padding: 18px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      text-align: center;
     }
 
     .status-strip {
@@ -388,81 +376,56 @@
 
     .hidden { display: none !important; }
 
+    #order-receipt { display: none; }
+
     @media print {
-      header, .tabs, .status-strip, .no-print, button { display: none !important; }
-      body { background: #fff; padding: 0; }
-      .card, .closing-box { box-shadow: none; border: 1px solid #ccc; }
-    }/* Sirf order receipt print mein aaye, baqi sab hide ho */
-#order-receipt {
-  display: none;
-}
-
-@media print {
-  @page {
-    margin: 8mm;
-  }
-@media print {
-  
-  body * {
-    visibility: hidden !important;
-  }
-
-  #order-receipt,
-  #order-receipt * {
-    visibility: visible !important;
-  }
-
-  #order-receipt {
-    display: block !important;
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background: #ffffff !important;
-    color: #000000 !important;
-    font-family: Arial, sans-serif;
-    padding: 10px;
-    box-sizing: border-box;
-    z-index: 99999;
-  }
-
-  .receipt-box {
-    max-width: 320px;
-    margin: 0 auto;
-    border: 1px dashed #000;
-    padding: 10px;
-  }
-
-  .receipt-header {
-    text-align: center;
-    border-bottom: 1px dashed #000;
-    padding-bottom: 6px;
-    margin-bottom: 8px;
-  }
-
-  .receipt-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    margin: 4px 0;
-  }
-
-  .receipt-items {
-    border-top: 1px dashed #000;
-    border-bottom: 1px dashed #000;
-    padding: 6px 0;
-    margin: 8px 0;
-  }
-
-  .receipt-total {
-    display: flex;
-    justify-content: space-between;
-    font-size: 15px;
-    font-weight: bold;
-    margin-top: 8px;
-  }
+      @page { margin: 8mm; }
+      body * { visibility: hidden !important; }
+      #order-receipt, #order-receipt * { visibility: visible !important; }
+      #order-receipt {
+        display: block !important;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: Arial, sans-serif;
+        padding: 10px;
+        z-index: 99999;
+      }
+      .receipt-box {
+        max-width: 320px;
+        margin: 0 auto;
+        border: 1px dashed #000;
+        padding: 10px;
+      }
+      .receipt-header {
+        text-align: center;
+        border-bottom: 1px dashed #000;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+      .receipt-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin: 4px 0;
+      }
+      .receipt-items {
+        border-top: 1px dashed #000;
+        border-bottom: 1px dashed #000;
+        padding: 6px 0;
+        margin: 8px 0;
+      }
+      .receipt-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+        font-weight: bold;
+        margin-top: 8px;
+      }
     }
-    
   </style>
 </head>
 <body>
@@ -470,11 +433,13 @@
     <div class="top-bar">
       <div class="brand">
         <h1 id="hdrTitle">BFC POS & Subscription Platform</h1>
-        <p id="hdrSub">J Area Korangi 5, Near Memon Institute, Karachi • Cloud Sync Ready</p>
+        <p id="hdrSub">J Area Korangi 5, Near Memon Institute, Karachi • Ready</p>
       </div>
       <div class="controls-top">
-        <select id="clientSelect" title="Select Restaurant Client"></select>
-        <button class="btn-ghost" id="btnModeToggle" type="button">Subscription Admin</button>
+        <select id="clientSelect" title="Select Restaurant Client">
+          <option value="BFC Main Branch">BFC Main Branch</option>
+          <option value="BFC Korangi">BFC Korangi</option>
+        </select>
         <button class="btn-ghost" id="btnInstall" type="button">Install App</button>
         <button class="btn-light" id="btnPrintPage" type="button">Print View</button>
       </div>
@@ -489,18 +454,11 @@
 
   <main class="container">
     <div class="status-strip" id="syncStatusStrip">
-      <span id="cloudStatusText">Cloud: Connecting to Firestore (bfc-pos-1001)...</span>
+      <span id="cloudStatusText">Status: Local POS Ready</span>
       <span id="modeBadgeText">View: Restaurant Client POS</span>
     </div>
 
-    <div id="lockNotice" class="lock-banner hidden">
-      <h3>Subscription Expired / Locked</h3>
-      <p style="margin:6px 0 12px;">Is restaurant ki monthly subscription expire ya hold ho gayi hai. Bara-e-karam subscription renew karwayein taake POS dobara activate ho sakay.</p>
-      <button class="btn-primary" id="btnLockAdminLogin" type="button">Admin Login (Subscription Control)</button>
-    </div>
-
-    <!-- CLIENT TAB 1: ORDER & SETUPS -->
-    <section id="orderTab" class="tab-panel client-panel">
+    <section id="orderTab" class="tab-panel">
       <div class="grid-2">
         <div class="card">
           <h2>1. Setup Select Karein</h2>
@@ -510,7 +468,7 @@
             <button class="pill" data-setup="CASH" type="button">Cash Counter</button>
           </div>
 
-          <div id="tableFieldWrap" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <label style="font-size:0.84rem; font-weight:700;">
               Table (1–15):
               <select id="tableSelect" style="min-width:110px;"></select>
@@ -540,11 +498,10 @@
       </div>
     </section>
 
-    <!-- CLIENT TAB 2: RECEPTION & AUTO PRINT -->
-    <section id="receptionTab" class="tab-panel client-panel hidden">
+    <section id="receptionTab" class="tab-panel hidden">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <h2>Reception & Kitchen Orders (Live Sync + Auto Print)</h2>
+          <h2>Reception & Kitchen Orders</h2>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <label style="font-size:0.84rem; font-weight:700;">
               <input type="checkbox" id="autoPrintToggle" checked /> Auto Print (KOT + Bill)
@@ -572,8 +529,7 @@
       </div>
     </section>
 
-    <!-- CLIENT TAB 3: REPORTS & DAY CLOSING -->
-    <section id="reportsTab" class="tab-panel client-panel hidden">
+    <section id="reportsTab" class="tab-panel hidden">
       <div class="kpi-grid">
         <div class="kpi"><div class="lbl">Family Setup Sale</div><div class="val" id="kpiFamily">Rs. 0</div></div>
         <div class="kpi"><div class="lbl">Online Setup Sale</div><div class="val" id="kpiOnline">Rs. 0</div></div>
@@ -612,1102 +568,375 @@
         </div>
       </div>
     </section>
-
-    <!-- ADMIN VIEW: SUBSCRIPTION CONTROL (ONLY FOR OWNER/ADMIN) -->
-    <section id="adminPanel" class="hidden">
-      <div id="adminLoginCard" class="card">
-        <h2>Subscription Admin Login (Sirf Aapke Liye)</h2>
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
-          Firebase Authentication mein banaya gaya apna Admin Email & Password darj karein taake subscription panel open ho.
-        </p>
-        <form id="adminLoginForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <input id="adminEmailInput" type="email" placeholder="Admin Email" required />
-          <input id="adminPassInput" type="password" placeholder="Admin Password" required />
-          <button class="btn-primary" type="submit">Login to Subscription Panel</button>
-        </form>
-        <p id="adminAuthMsg" style="margin-top:8px; font-size:0.84rem; color:var(--bad); font-weight:700;"></p>
-      </div>
-
-      <div id="adminDashboard" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2>Master Subscription & Client Control</h2>
-          <div style="display:flex; gap:8px;">
-            <button class="btn-soft" id="btnBackToPos" type="button">Back to POS</button>
-            <button class="btn-warn" id="btnAdminLogout" type="button">Logout Admin</button>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi"><div class="lbl">Active Clients</div><div class="val" id="kpiActiveClients">0</div></div>
-          <div class="kpi"><div class="lbl">Monthly Revenue (MRR)</div><div class="val" id="kpiMrr">Rs. 0</div></div>
-          <div class="kpi"><div class="lbl">Expired / Locked</div><div class="val" id="kpiExpiredClients">0</div></div>
-        </div>
-
-        <div class="card">
-          <h2>Add New Restaurant Subscription</h2>
-          <form id="addClientForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
-            <input id="newRestName" type="text" placeholder="Restaurant Name" required />
-            <input id="newRestLoc" type="text" placeholder="Area / Branch" required />
-            <input id="newRestPhone" type="text" placeholder="WhatsApp / Phone" required />
-            <input id="newRestFee" type="number" placeholder="Monthly Fee (PKR)" min="500" value="5000" required />
-            <button class="btn-primary" type="submit">+ Add Client (30 Days)</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2>Subscribed Restaurants List</h2>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Restaurant</th>
-                  <th>Phone</th>
-                  <th>Monthly Fee</th>
-                  <th>Expiry Date</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="subTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
-<div id="order-receipt">
-  <div class="receipt-box">
-    <div class="receipt-header">
-      <div id="rcpt-shop" style="font-weight:bold;font-size:16px;">BFC Food Center — POS</div>
-      <div id="rcpt-address" style="font-size:11px;">J Area Korangi 5, Near Memon Institute, Karachi</div>
-      <div id="rcpt-meta" style="font-size:11px;margin-top:4px;"></div>
-    </div>
 
-    <div id="rcpt-items" class="receipt-items"></div>
-
-    <div class="receipt-total">
-      <span>Total Bill:</span>
-      <span id="rcpt-total">Rs. 0</span>
+  <div id="order-receipt">
+    <div class="receipt-box">
+      <div class="receipt-header">
+        <strong id="rcptTitle">BFC POS RECEIPT</strong>
+      </div>
+      <div class="receipt-row"><span id="rcptMetaLeft">Order</span><span id="rcptMetaRight">Setup</span></div>
+      <div class="receipt-items" id="rcptItems"></div>
+      <div class="receipt-total"><span>TOTAL</span><span id="rcptTotal">Rs. 0</span></div>
     </div>
   </div>
-</div>
-  
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
-      onSnapshot, query, orderBy
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import {
-      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCqn6OslTMSjxU8oHbLwRDgmmFfWEJXGc8",
-      authDomain: "bfc-pos-1001.firebaseapp.com",
-      projectId: "bfc-pos-1001",
-      storageBucket: "bfc-pos-1001.firebasestorage.app",
-      messagingSenderId: "699193990141",
-      appId: "1:699193990141:web:0a8b9cc0632b1be9f8d794",
-      measurementId: "G-EC5EGWMX2W"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
-
-    const STORAGE_KEY = "bfc_pos_cloud_cache_v1";
-    const DAY_MS = 24 * 60 * 60 * 1000;
-    const NL = String.fromCharCode(10);
-
-    const MENU_ITEMS = [
-      { id: "d1", cat: "Deals", name: "Deal 01 (Zinger + Roll + Fries/Drink)", ur: "ڈیل 01", price: 450 },
-      { id: "d2", cat: "Deals", name: "Deal 02 (Bar B.Q Roll + Chicken Roll)", ur: "ڈیل 02", price: 540 },
-      { id: "d3", cat: "Deals", name: "Deal 03 (Crispy Sandwich + Chicken Roll)", ur: "ڈیل 03", price: 450 },
-      { id: "d7", cat: "Deals", name: "Deal 07 (Beef Burger + Beef Drumstick)", ur: "ڈیل 07", price: 360 },
-      { id: "d12", cat: "Deals", name: "Deal 12 (Full Broast + Zinger + 1.5L Drink)", ur: "ڈیل 12", price: 2440 },
-      { id: "b1", cat: "Burgers", name: "Zinger Burger", ur: "زنگر برگر", price: 320 },
-      { id: "b2", cat: "Burgers", name: "Zinger Cheese Burger", ur: "زنگر چیز برگر", price: 370 },
-      { id: "b3", cat: "Burgers", name: "Chicken Burger", ur: "چکن برگر", price: 250 },
-      { id: "b4", cat: "Burgers", name: "Beef Burger", ur: "بیف برگر", price: 250 },
-      { id: "p1", cat: "Pizza", name: "Chicken Tikka Pizza (Regular)", ur: "چکن تکہ پیزا ریگولر", price: 700 },
-      { id: "p2", cat: "Pizza", name: "Chicken Tikka Pizza (Large)", ur: "چکن تکہ پیزا لارج", price: 1000 },
-      { id: "br1", cat: "Broast", name: "Quarter Broast (Chest / Leg)", ur: "کوارٹر بروسٹ", price: 330 },
-      { id: "br2", cat: "Broast", name: "Half Broast", ur: "ہاف بروسٹ", price: 700 },
-      { id: "br3", cat: "Broast", name: "Full Broast", ur: "فل بروسٹ", price: 1350 },
-      { id: "r1", cat: "Rolls", name: "Chicken Mayo Roll", ur: "چکن مایو رول", price: 210 },
-      { id: "r2", cat: "Rolls", name: "Zinger Roll", ur: "زنگر رول", price: 240 },
-      { id: "k1", cat: "Karahi & BBQ", name: "Chicken Karahi Full", ur: "چکن کڑاہی فل", price: 2000 },
-      { id: "k2", cat: "Karahi & BBQ", name: "Chicken Karahi Half", ur: "چکن کڑاہی ہاف", price: 1100 },
-      { id: "k3", cat: "Karahi & BBQ", name: "Seekh Kabab (4 Pcs)", ur: "سیخ کباب", price: 380 },
-      { id: "e1", cat: "Fries & Drinks", name: "Regular Fries", ur: "ریگولر فرائز", price: 150 },
-      { id: "e2", cat: "Fries & Drinks", name: "Cold Drink (300ml)", ur: "کولڈ ڈرنک", price: 100 }
-    ];
-
-    function getSeedClients() {
-      const now = Date.now();
-      return [
-        {
-          id: "bfc-karachi",
-          name: "BFC Food Center",
-          location: "J Area Korangi 5, Near Memon Institute, Karachi",
-          phone: "0317-7722667",
-          monthlyFee: 6000,
-          status: "ACTIVE",
-          expiresAt: now + 30 * DAY_MS
-        },
-        {
-          id: "demo-bbq",
-          name: "Al-Madina BBQ & Grill",
-          location: "Landhi Town, Karachi",
-          phone: "0300-1234567",
-          monthlyFee: 5000,
-          status: "ACTIVE",
-          expiresAt: now + 15 * DAY_MS
-        }
+  <script>
+    (function () {
+      const MENU_ITEMS = [
+        { id: 1, name: "Zinger Burger", cat: "Fast Food", price: 550 },
+        { id: 2, name: "Chicken Broast (Quarter)", cat: "Fast Food", price: 680 },
+        { id: 3, name: "Chicken Karahi (Half)", cat: "BBQ & Karahi", price: 1650 },
+        { id: 4, name: "Chicken Malai Boti", cat: "BBQ & Karahi", price: 950 },
+        { id: 5, name: "Chicken Biryani", cat: "Rice & Rolls", price: 480 },
+        { id: 6, name: "Zinger Paratha Roll", cat: "Rice & Rolls", price: 520 },
+        { id: 7, name: "Cold Drink (Regular)", cat: "Drinks", price: 150 },
+        { id: 8, name: "Mineral Water (Large)", cat: "Drinks", price: 120 }
       ];
-    }
 
-    const params = new URLSearchParams(window.location.search);
-    const lockedClientParam = params.get("client");
-    const startAdminParam = params.get("admin") === "1" || window.location.hash === "#admin";
+      let currentSetup = "FAMILY";
+      let currentCategory = "All";
+      let cart = [];
+      let orders = JSON.parse(localStorage.getItem("bfc_pos_orders_v1") || "[]");
+      let deferredPrompt = null;
 
-    let clients = getSeedClients();
-    let selectedClientId = lockedClientParam || localStorage.getItem(STORAGE_KEY + "_client") || "bfc-karachi";
-    let orders = [];
-    let currentSetup = "FAMILY";
-    let currentCat = "All";
-    let cart = [];
-    let selectedOrderId = null;
-    let isAdminView = startAdminParam;
-    let adminUser = null;
-    let unsubOrders = null;
-    let deferredInstallPrompt = null;
-
-    function fmtRs(n) {
-      return "Rs. " + Number(n || 0).toLocaleString();
-    }
-
-    function getClient() {
-      return clients.find(c => c.id === selectedClientId) || clients[0];
-    }
-
-    function isClientLocked(client) {
-      if (!client) return false;
-      return client.status === "LOCKED" || Date.now() > Number(client.expiresAt || 0);
-    }
-
-    function setCloudStatus(text, isOk = true) {
-      const el = document.getElementById("cloudStatusText");
-      el.textContent = text;
-      el.style.color = isOk ? "var(--ok)" : "var(--warn)";
-      el.style.fontWeight = "700";
-    }
-
-    async function seedDefaultClientsIfEmpty(snapshotDocs) {
-      if (snapshotDocs.length > 0) return;
-      for (const c of getSeedClients()) {
-        await setDoc(doc(db, "clients", c.id), c, { merge: true });
+      function saveOrders() {
+        localStorage.setItem("bfc_pos_orders_v1", JSON.stringify(orders));
       }
-    }
 
-    function subscribeClients() {
-      onSnapshot(
-        collection(db, "clients"),
-        async (snap) => {
-          setCloudStatus("Cloud: Firestore Live Connected (bfc-pos-1001)", true);
-          if (snap.empty) {
-            await seedDefaultClientsIfEmpty([]);
-            return;
-          }
-          clients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (!lockedClientParam && !clients.some(c => c.id === selectedClientId)) {
-            selectedClientId = clients[0].id;
-          }
-          subscribeOrdersForClient(selectedClientId);
-          renderAll();
-        },
-        (err) => {
-          setCloudStatus("Cloud Warning: Firestore rules check karein (" + err.code + ")", false);
-          renderAll();
+      function formatRs(num) {
+        return "Rs. " + Number(num || 0).toLocaleString();
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== tabId);
+        });
+        if (tabId === "receptionTab") renderOrders();
+        if (tabId === "reportsTab") renderReports();
+      }
+      window.switchTab = switchTab;
+
+      function initTables() {
+        const sel = document.getElementById("tableSelect");
+        sel.innerHTML = "";
+        for (let i = 1; i <= 15; i++) {
+          const opt = document.createElement("option");
+          opt.value = "Table " + i;
+          opt.textContent = "Table " + i;
+          sel.appendChild(opt);
         }
-      );
-    }
-
-    function subscribeOrdersForClient(clientId) {
-      if (unsubOrders) {
-        unsubOrders();
-        unsubOrders = null;
-      }
-      const q = query(collection(db, "clients", clientId, "orders"), orderBy("createdAt", "desc"));
-      unsubOrders = onSnapshot(
-        q,
-        (snap) => {
-          orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderOrders();
-          renderReports();
-        },
-        () => {
-          orders = [];
-          renderOrders();
-          renderReports();
-        }
-      );
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      adminUser = user;
-      renderAdminPanel();
-    });
-
-    function renderAll() {
-      const client = getClient();
-      const locked = isClientLocked(client);
-
-      document.getElementById("hdrTitle").textContent = `${client.name} — POS`;
-      document.getElementById("hdrSub").textContent = `${client.location} • ${client.phone}`;
-
-      const clientSel = document.getElementById("clientSelect");
-      clientSel.innerHTML = clients.map(c =>
-        `<option value="${c.id}" ${c.id === client.id ? "selected" : ""}>${c.name}</option>`
-      ).join("");
-      clientSel.disabled = Boolean(lockedClientParam);
-
-      const tableSel = document.getElementById("tableSelect");
-      if (!tableSel.options.length) {
-        tableSel.innerHTML = Array.from({ length: 15 }, (_, i) =>
-          `<option value="Table ${i + 1}">Table ${i + 1}</option>`
-        ).join("");
+        sel.addEventListener("change", updateCartMeta);
       }
 
-      document.getElementById("modeBadgeText").textContent = isAdminView
-        ? "View: Subscription Admin Control"
-        : `View: Client POS (${client.name})`;
-
-      document.getElementById("clientTabsBar").classList.toggle("hidden", isAdminView);
-      document.querySelectorAll(".client-panel").forEach(p => p.classList.add("hidden"));
-      document.getElementById("adminPanel").classList.toggle("hidden", !isAdminView);
-
-      if (!isAdminView) {
-        document.getElementById("lockNotice").classList.toggle("hidden", !locked);
-        if (!locked) {
-          const activeTabBtn = document.querySelector(".tab-btn.active") || document.querySelector(".tab-btn");
-          document.getElementById(activeTabBtn.dataset.tab).classList.remove("hidden");
-        }
-      } else {
-        document.getElementById("lockNotice").classList.add("hidden");
-        renderAdminPanel();
+      function updateCartMeta() {
+        const tableVal = document.getElementById("tableSelect").value;
+        const noteVal = document.getElementById("orderNoteInput").value.trim();
+        document.getElementById("cartSetupLbl").textContent = currentSetup;
+        document.getElementById("cartTableLbl").textContent =
+          currentSetup === "FAMILY"
+            ? (noteVal ? `${tableVal} (${noteVal})` : tableVal)
+            : (noteVal || currentSetup);
       }
 
-      document.getElementById("tableFieldWrap").classList.toggle("hidden", currentSetup !== "FAMILY");
-      renderCategories();
-      renderMenu();
-      renderCart();
-      renderOrders();
-      renderReports();
-    }
-
-    function renderAdminPanel() {
-      if (!isAdminView) return;
-      const loggedIn = Boolean(adminUser);
-      document.getElementById("adminLoginCard").classList.toggle("hidden", loggedIn);
-      document.getElementById("adminDashboard").classList.toggle("hidden", !loggedIn);
-      if (loggedIn) {
-        renderSubscriptions();
-      }
-    }
-
-    function renderCategories() {
-      const cats = ["All", ...new Set(MENU_ITEMS.map(m => m.cat))];
-      const bar = document.getElementById("catBar");
-      bar.innerHTML = cats.map(cat =>
-        `<button class="cat-btn ${cat === currentCat ? "active" : ""}" data-cat="${cat}" type="button">${cat}</button>`
-      ).join("");
-    }
-
-    function renderMenu() {
-      const grid = document.getElementById("menuGrid");
-      const list = currentCat === "All" ? MENU_ITEMS : MENU_ITEMS.filter(m => m.cat === currentCat);
-      grid.innerHTML = list.map(item => `
-        <div class="item-card">
-          <div>
-            <div class="item-cat">${item.cat}</div>
-            <div class="item-name">${item.name}</div>
-            <div class="item-ur">${item.ur}</div>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="item-price">${fmtRs(item.price)}</span>
-            <button class="btn-primary" data-add="${item.id}" type="button">+ Add</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderCart() {
-      const wrap = document.getElementById("cartItems");
-      const tableVal = currentSetup === "FAMILY"
-        ? document.getElementById("tableSelect").value
-        : (currentSetup === "ONLINE" ? "Online Order" : "Cash Counter");
-
-      document.getElementById("cartSetupLbl").textContent = currentSetup;
-      document.getElementById("cartTableLbl").textContent = tableVal;
-
-      if (!cart.length) {
-        wrap.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">Abhi koi item add nahi hua.</p>`;
-        document.getElementById("cartTotalLbl").textContent = fmtRs(0);
-        return;
+      function renderCategories() {
+        const cats = ["All", ...new Set(MENU_ITEMS.map((m) => m.cat))];
+        const bar = document.getElementById("catBar");
+        bar.innerHTML = "";
+        cats.forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cat-btn" + (c === currentCategory ? " active" : "");
+          b.textContent = c;
+          b.addEventListener("click", () => {
+            currentCategory = c;
+            renderCategories();
+            renderMenu();
+          });
+          bar.appendChild(b);
+        });
       }
 
-      let total = 0;
-      wrap.innerHTML = cart.map(row => {
-        const sub = row.price * row.qty;
-        total += sub;
-        return `
-          <div class="cart-row">
+      function renderMenu() {
+        const grid = document.getElementById("menuGrid");
+        const list = currentCategory === "All"
+          ? MENU_ITEMS
+          : MENU_ITEMS.filter((m) => m.cat === currentCategory);
+
+        grid.innerHTML = "";
+        list.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "item-card";
+          card.innerHTML = `
             <div>
-              <div style="font-weight:700;">${row.name}</div>
-              <div style="font-size:0.78rem; color:var(--muted);">${fmtRs(row.price)} each</div>
+              <div class="item-cat">${item.cat}</div>
+              <div class="item-name">${item.name}</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="item-price">${formatRs(item.price)}</span>
+              <button type="button" class="btn-primary add-item-btn" data-id="${item.id}">+ Add</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function addToCart(id) {
+        const item = MENU_ITEMS.find((m) => m.id === Number(id));
+        if (!item) return;
+        const existing = cart.find((c) => c.id === item.id);
+        if (existing) existing.qty += 1;
+        else cart.push({ ...item, qty: 1 });
+        renderCart();
+      }
+
+      function changeQty(id, delta) {
+        const idx = cart.findIndex((c) => c.id === Number(id));
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        renderCart();
+      }
+
+      function renderCart() {
+        const wrap = document.getElementById("cartItems");
+        if (!cart.length) {
+          wrap.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Abhi koi item add nahi hua.</p>';
+          document.getElementById("cartTotalLbl").textContent = formatRs(0);
+          return;
+        }
+        let total = 0;
+        wrap.innerHTML = "";
+        cart.forEach((c) => {
+          total += c.price * c.qty;
+          const row = document.createElement("div");
+          row.className = "cart-row";
+          row.innerHTML = `
+            <div>
+              <strong>${c.name}</strong><br />
+              <span style="color:var(--muted); font-size:0.78rem;">${formatRs(c.price)} x ${c.qty}</span>
             </div>
             <div class="qty-box">
-              <button class="qty-btn" data-dec="${row.id}" type="button">-</button>
-              <strong>${row.qty}</strong>
-              <button class="qty-btn" data-inc="${row.id}" type="button">+</button>
+              <button type="button" class="qty-btn" data-qty="-1" data-id="${c.id}">-</button>
+              <strong>${c.qty}</strong>
+              <button type="button" class="qty-btn" data-qty="1" data-id="${c.id}">+</button>
             </div>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("cartTotalLbl").textContent = fmtRs(total);
-    }
-
-    function buildSlips(order, client) {
-      const total = (order.items || []).reduce((s, i) => s + i.price * i.qty, 0);
-      const lines = (order.items || []).map(i => `${i.qty}x ${i.name} - ${fmtRs(i.price * i.qty)}`).join(NL);
-      const kot = [
-        "=== KITCHEN ORDER TICKET (KOT) ===",
-        `Restaurant: ${client.name}`,
-        `Order #: ${order.orderCode || order.id} | Time: ${order.time || ""}`,
-        `Setup: ${order.setup} | ${order.table}`,
-        order.note ? `Note: ${order.note}` : "",
-        "----------------------------------",
-        ...(order.items || []).map(i => `[${i.qty}] ${i.name}`),
-        "=================================="
-      ].filter(Boolean).join(NL);
-
-      const bill = [
-        "=== RECEPTION / CUSTOMER BILL ===",
-        `${client.name}`,
-        `${client.location}`,
-        `Order #: ${order.orderCode || order.id} | ${order.time || ""}`,
-        `Setup: ${order.setup} | ${order.table}`,
-        "----------------------------------",
-        lines,
-        "----------------------------------",
-        `TOTAL BILL: ${fmtRs(total)}`,
-        "Thank you for visiting!"
-      ].join(NL);
-
-      return { kot, bill };
-    }
-
-    function renderOrders() {
-      const client = getClient();
-      const filter = document.getElementById("filterSetupSelect").value;
-      const filtered = orders.filter(o => filter === "ALL" || o.setup === filter);
-      const listEl = document.getElementById("ordersList");
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<p style="color:var(--muted);">Is setup mein abhi koi order nahi hai.</p>`;
-        document.getElementById("kotPreview").textContent = "Koi order select nahi hua.";
-        document.getElementById("billPreview").textContent = "Koi order select nahi hua.";
-        return;
+          `;
+          wrap.appendChild(row);
+        });
+        document.getElementById("cartTotalLbl").textContent = formatRs(total);
       }
 
-      if (!selectedOrderId || !filtered.some(o => o.id === selectedOrderId)) {
-        selectedOrderId = filtered[0].id;
+      function prepareReceiptAndPreviews(order) {
+        const itemsText = order.items.map((i) => `${i.name} x${i.qty} = ${formatRs(i.price * i.qty)}`).join("\n");
+        document.getElementById("kotPreview").textContent =
+          `KITCHEN ORDER TICKET (KOT)\nOrder #${order.id} | ${order.setup}\nInfo: ${order.info}\nTime: ${order.time}\n------------------------\n` +
+          order.items.map((i) => `[ ] ${i.qty}x  ${i.name}`).join("\n");
+
+        document.getElementById("billPreview").textContent =
+          `RECEPTION BILL\n${document.getElementById("clientSelect").value}\nOrder #${order.id} | ${order.setup}\nInfo: ${order.info}\nTime: ${order.time}\n------------------------\n${itemsText}\n------------------------\nTOTAL: ${formatRs(order.total)}`;
+
+        document.getElementById("rcptTitle").textContent = `${document.getElementById("clientSelect").value} - #${order.id}`;
+        document.getElementById("rcptMetaLeft").textContent = `${order.setup} (${order.info})`;
+        document.getElementById("rcptMetaRight").textContent = order.time;
+        document.getElementById("rcptItems").innerHTML = order.items
+          .map((i) => `<div class="receipt-row"><span>${i.name} x${i.qty}</span><span>${formatRs(i.price * i.qty)}</span></div>`)
+          .join("");
+        document.getElementById("rcptTotal").textContent = formatRs(order.total);
       }
 
-      listEl.innerHTML = filtered.map(o => {
-        const total = (o.items || []).reduce((s, i) => s + i.price * i.qty, 0);
-        const badgeClass = o.status === "COMPLETED" ? "b-done" : (o.status === "PREPARING" ? "b-prep" : "b-new");
-        return `
-          <div class="order-card" data-select-order="${o.id}">
+      function placeOrder() {
+        if (!cart.length) {
+          document.getElementById("orderFeedback").textContent = "Pehle koi item add karein.";
+          return;
+        }
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const tableVal = document.getElementById("tableSelect").value;
+        const noteVal = document.getElementById("orderNoteInput").value.trim();
+        const order = {
+          id: Math.floor(1000 + Math.random() * 9000),
+          setup: currentSetup,
+          info: currentSetup === "FAMILY" ? (noteVal ? `${tableVal} - ${noteVal}` : tableVal) : (noteVal || currentSetup),
+          items: cart.map((c) => ({ ...c })),
+          total,
+          status: "NEW",
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        };
+
+        orders.unshift(order);
+        saveOrders();
+        prepareReceiptAndPreviews(order);
+
+        cart = [];
+        document.getElementById("orderNoteInput").value = "";
+        renderCart();
+        updateCartMeta();
+        document.getElementById("orderFeedback").textContent = `Order #${order.id} place ho gaya!`;
+
+        if (document.getElementById("autoPrintToggle").checked) {
+          window.print();
+        }
+      }
+
+      function renderOrders() {
+        const filter = document.getElementById("filterSetupSelect").value;
+        const wrap = document.getElementById("ordersList");
+        const list = filter === "ALL" ? orders : orders.filter((o) => o.setup === filter);
+
+        if (!list.length) {
+          wrap.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Abhi koi order mojood nahi hai.</p>';
+          return;
+        }
+
+        wrap.innerHTML = "";
+        list.forEach((o) => {
+          const badgeClass = o.status === "DONE" ? "b-done" : (o.status === "PREP" ? "b-prep" : "b-new");
+          const card = document.createElement("div");
+          card.className = "order-card";
+          card.innerHTML = `
             <div class="order-head">
-              <div>
-                <strong>${o.orderCode || o.id}</strong> • <span class="badge b-new">${o.setup}</span> • <strong>${o.table}</strong>
-                <span style="color:var(--muted);">(${o.time || ""})</span>
-              </div>
-              <div>
-                <span class="badge ${badgeClass}">${o.status}</span>
-                <strong style="margin-left:6px;">${fmtRs(total)}</strong>
-              </div>
+              <div><strong>#${o.id}</strong> • <span class="badge b-new">${o.setup}</span> • <span>${o.info}</span></div>
+              <div><span class="badge ${badgeClass}">${o.status}</span> • <strong>${formatRs(o.total)}</strong></div>
             </div>
-            <div style="font-size:0.84rem; margin-bottom:8px;">
-              ${(o.items || []).map(i => `${i.qty}x ${i.name}`).join(", ")}
-              ${o.note ? `<div style="color:var(--warn); font-size:0.78rem;">Note: ${o.note}</div>` : ""}
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
+              ${o.items.map((i) => `${i.name} (x${i.qty})`).join(", ")} • ${o.time}
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn-soft" data-status="${o.id}:PREPARING" type="button">Preparing</button>
-              <button class="btn-ok" data-status="${o.id}:COMPLETED" type="button">Complete</button>
-              <button class="btn-primary" data-print-order="${o.id}" type="button">Print KOT + Bill</button>
+              <button type="button" class="btn-soft preview-order-btn" data-id="${o.id}">Preview Slip</button>
+              <button type="button" class="btn-ok status-order-btn" data-id="${o.id}" data-status="DONE">Mark Done</button>
             </div>
-          </div>
-        `;
-      }).join("");
-
-      const activeOrder = filtered.find(o => o.id === selectedOrderId) || filtered[0];
-      const slips = buildSlips(activeOrder, client);
-      document.getElementById("kotPreview").textContent = slips.kot;
-      document.getElementById("billPreview").textContent = slips.bill;
-    }
-
-    function renderReports() {
-      let fam = 0, onl = 0, cash = 0, totalItems = 0;
-      const itemMap = new Map();
-
-      orders.forEach(o => {
-        const orderSum = (o.items || []).reduce((s, i) => s + i.price * i.qty, 0);
-        if (o.setup === "FAMILY") fam += orderSum;
-        else if (o.setup === "ONLINE") onl += orderSum;
-        else if (o.setup === "CASH") cash += orderSum;
-
-        (o.items || []).forEach(it => {
-          totalItems += it.qty;
-          const prev = itemMap.get(it.id) || { id: it.id, name: it.name, qty: 0, amount: 0 };
-          prev.qty += it.qty;
-          prev.amount += it.price * it.qty;
-          itemMap.set(it.id, prev);
-        });
-      });
-
-      const grand = fam + onl + cash;
-      document.getElementById("kpiFamily").textContent = fmtRs(fam);
-      document.getElementById("kpiOnline").textContent = fmtRs(onl);
-      document.getElementById("kpiCash").textContent = fmtRs(cash);
-      document.getElementById("kpiOrders").textContent = String(orders.length);
-
-      document.getElementById("closeFamily").textContent = fmtRs(fam);
-      document.getElementById("closeOnline").textContent = fmtRs(onl);
-      document.getElementById("closeCash").textContent = fmtRs(cash);
-      document.getElementById("closeItems").textContent = String(totalItems);
-      document.getElementById("closeOrders").textContent = String(orders.length);
-      document.getElementById("closeGrand").textContent = fmtRs(grand);
-
-      const rows = [...itemMap.values()].sort((a, b) => b.amount - a.amount);
-      const tbody = document.getElementById("itemSalesBody");
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Abhi koi sale record nahi hai.</td></tr>`;
-      } else {
-        tbody.innerHTML = rows.map(r => {
-          const menuObj = MENU_ITEMS.find(m => m.id === r.id);
-          return `
-            <tr>
-              <td><strong>${r.name}</strong></td>
-              <td>${menuObj ? menuObj.cat : "General"}</td>
-              <td>${r.qty}</td>
-              <td><strong>${fmtRs(r.amount)}</strong></td>
-            </tr>
           `;
-        }).join("");
+          wrap.appendChild(card);
+        });
       }
-    }
 
-    function renderSubscriptions() {
-      const now = Date.now();
-      let activeCount = 0, expiredCount = 0, mrr = 0;
+      function renderReports() {
+        let fam = 0, onl = 0, cash = 0, itemsCount = 0;
+        const itemMap = {};
 
-      const tbody = document.getElementById("subTableBody");
-      tbody.innerHTML = clients.map(c => {
-        const expMs = Number(c.expiresAt || 0);
-        const expired = now > expMs;
-        const statusLabel = c.status === "LOCKED" ? "LOCKED" : (expired ? "EXPIRED" : "ACTIVE");
-        if (statusLabel === "ACTIVE") {
-          activeCount++;
-          mrr += Number(c.monthlyFee || 0);
-        } else {
-          expiredCount++;
+        orders.forEach((o) => {
+          if (o.setup === "FAMILY") fam += o.total;
+          else if (o.setup === "ONLINE") onl += o.total;
+          else if (o.setup === "CASH") cash += o.total;
+
+          o.items.forEach((i) => {
+            itemsCount += i.qty;
+            if (!itemMap[i.name]) itemMap[i.name] = { name: i.name, cat: i.cat, qty: 0, amount: 0 };
+            itemMap[i.name].qty += i.qty;
+            itemMap[i.name].amount += i.price * i.qty;
+          });
+        });
+
+        const grand = fam + onl + cash;
+        document.getElementById("kpiFamily").textContent = formatRs(fam);
+        document.getElementById("kpiOnline").textContent = formatRs(onl);
+        document.getElementById("kpiCash").textContent = formatRs(cash);
+        document.getElementById("kpiOrders").textContent = String(orders.length);
+
+        document.getElementById("closeFamily").textContent = formatRs(fam);
+        document.getElementById("closeOnline").textContent = formatRs(onl);
+        document.getElementById("closeCash").textContent = formatRs(cash);
+        document.getElementById("closeItems").textContent = String(itemsCount);
+        document.getElementById("closeOrders").textContent = String(orders.length);
+        document.getElementById("closeGrand").textContent = formatRs(grand);
+
+        const tbody = document.getElementById("itemSalesBody");
+        const rows = Object.values(itemMap);
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Abhi koi sale record nahi hai.</td></tr>';
+          return;
         }
-        const expDate = expMs ? new Date(expMs).toLocaleDateString() : "-";
-        const shareUrl = `${window.location.origin}${window.location.pathname}?client=${encodeURIComponent(c.id)}`;
-        return `
-          <tr>
-            <td>
-              <strong>${c.name}</strong>
-              <div style="font-size:0.78rem; color:var(--muted);">${c.location}</div>
-              <div style="font-size:0.74rem; color:#1d4ed8; word-break:break-all;">Client Link: ${shareUrl}</div>
-            </td>
-            <td>${c.phone}</td>
-            <td>${fmtRs(c.monthlyFee)}</td>
-            <td>${expDate}</td>
-            <td><span class="badge ${statusLabel === "ACTIVE" ? "b-done" : "b-exp"}">${statusLabel}</span></td>
-            <td style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn-ok" data-renew="${c.id}" type="button">+30 Days Renew</button>
-              <button class="btn-soft" data-toggle-lock="${c.id}" type="button">${c.status === "LOCKED" ? "Unlock" : "Lock"}</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      document.getElementById("kpiActiveClients").textContent = String(activeCount);
-      document.getElementById("kpiMrr").textContent = fmtRs(mrr);
-      document.getElementById("kpiExpiredClients").textContent = String(expiredCount);
-    }
-
-    // Navigation & Mode Events
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderAll();
-      });
-    });
-
-    document.getElementById("btnModeToggle").addEventListener("click", () => {
-      isAdminView = !isAdminView;
-      renderAll();
-    });
-
-    document.getElementById("btnLockAdminLogin").addEventListener("click", () => {
-      isAdminView = true;
-      renderAll();
-    });
-
-    document.getElementById("btnBackToPos").addEventListener("click", () => {
-      isAdminView = false;
-      renderAll();
-    });
-
-    document.getElementById("clientSelect").addEventListener("change", (e) => {
-      if (lockedClientParam) return;
-      selectedClientId = e.target.value;
-      localStorage.setItem(STORAGE_KEY + "_client", selectedClientId);
-      cart = [];
-      subscribeOrdersForClient(selectedClientId);
-      renderAll();
-    });
-
-    document.querySelectorAll("#setupPills .pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#setupPills .pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        currentSetup = pill.dataset.setup;
-        renderAll();
-      });
-    });
-
-    document.getElementById("tableSelect").addEventListener("change", renderCart);
-
-    document.getElementById("catBar").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-cat]");
-      if (!btn) return;
-      currentCat = btn.dataset.cat;
-      renderCategories();
-      renderMenu();
-    });
-
-    document.getElementById("menuGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-add]");
-      if (!btn) return;
-      const item = MENU_ITEMS.find(m => m.id === btn.dataset.add);
-      if (!item) return;
-      const existing = cart.find(c => c.id === item.id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
-      document.getElementById("orderFeedback").textContent = "";
-      renderCart();
-    });
-
-    document.getElementById("cartItems").addEventListener("click", (e) => {
-      const inc = e.target.closest("[data-inc]");
-      const dec = e.target.closest("[data-dec]");
-      if (inc) {
-        const row = cart.find(c => c.id === inc.dataset.inc);
-        if (row) row.qty += 1;
-        renderCart();
+        tbody.innerHTML = rows
+          .map((r) => `<tr><td>${r.name}</td><td>${r.cat}</td><td>${r.qty}</td><td>${formatRs(r.amount)}</td></tr>`)
+          .join("");
       }
-      if (dec) {
-        const idx = cart.findIndex(c => c.id === dec.dataset.dec);
-        if (idx > -1) {
-          cart[idx].qty -= 1;
-          if (cart[idx].qty <= 0) cart.splice(idx, 1);
+
+      document.addEventListener("click", (e) => {
+        const tabBtn = e.target.closest(".tab-btn");
+        if (tabBtn) {
+          const tabId = tabBtn.getAttribute("data-tab");
+          if (tabId) switchTab(tabId);
+          return;
         }
+
+        const pill = e.target.closest(".pill");
+        if (pill) {
+          currentSetup = pill.getAttribute("data-setup") || "FAMILY";
+          document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === pill));
+          updateCartMeta();
+          return;
+        }
+
+        const addBtn = e.target.closest(".add-item-btn");
+        if (addBtn) {
+          addToCart(addBtn.getAttribute("data-id"));
+          return;
+        }
+
+        const qtyBtn = e.target.closest(".qty-btn");
+        if (qtyBtn) {
+          changeQty(qtyBtn.getAttribute("data-id"), Number(qtyBtn.getAttribute("data-qty")));
+          return;
+        }
+
+        const prevBtn = e.target.closest(".preview-order-btn");
+        if (prevBtn) {
+          const found = orders.find((o) => String(o.id) === String(prevBtn.getAttribute("data-id")));
+          if (found) prepareReceiptAndPreviews(found);
+          return;
+        }
+
+        const doneBtn = e.target.closest(".status-order-btn");
+        if (doneBtn) {
+          const found = orders.find((o) => String(o.id) === String(doneBtn.getAttribute("data-id")));
+          if (found) {
+            found.status = doneBtn.getAttribute("data-status") || "DONE";
+            saveOrders();
+            renderOrders();
+          }
+        }
+      });
+
+      document.getElementById("btnPlaceOrder").addEventListener("click", placeOrder);
+      document.getElementById("btnClearCart").addEventListener("click", () => {
+        cart = [];
         renderCart();
-      }
-    });
-
-    document.getElementById("btnClearCart").addEventListener("click", () => {
-      cart = [];
-      document.getElementById("orderFeedback").textContent = "";
-      renderCart();
-    });
-
-    document.getElementById("btnPlaceOrder").addEventListener("click", async () => {
-      const client = getClient();
-      if (isClientLocked(client)) {
-        alert("Subscription expire/locked hai.");
-        return;
-      }
-      if (!cart.length) {
-        alert("Pehle cart mein item add karein.");
-        return;
-      }
-
-      const now = Date.now();
-      const orderId = "ORD-" + now.toString().slice(-6);
-      const tableVal = currentSetup === "FAMILY"
-        ? document.getElementById("tableSelect").value
-        : (currentSetup === "ONLINE" ? "Online Order" : "Cash Counter");
-      const noteVal = document.getElementById("orderNoteInput").value.trim();
-
-      const newOrder = {
-        orderCode: orderId,
-        setup: currentSetup,
-        table: tableVal,
-        note: noteVal,
-        status: "NEW",
-        time: new Date(now).toLocaleTimeString(),
-        createdAt: now,
-        items: cart.map(c => ({ ...c }))
-      };
-
-      selectedOrderId = orderId;
-      cart = [];
-      document.getElementById("orderNoteInput").value = "";
-      renderCart();
-
-      try {
-        await setDoc(doc(db, "clients", client.id, "orders", orderId), newOrder);
-        document.getElementById("orderFeedback").textContent =
-          `Order ${orderId} (${newOrder.setup}) live database mein save ho gaya!`;
-      } catch (err) {
-        orders.unshift({ id: orderId, ...newOrder });
+      });
+      document.getElementById("orderNoteInput").addEventListener("input", updateCartMeta);
+      document.getElementById("filterSetupSelect").addEventListener("change", renderOrders);
+      document.getElementById("btnPrintPage").addEventListener("click", () => window.print());
+      document.getElementById("btnPrintClosing").addEventListener("click", () => window.print());
+      document.getElementById("btnResetDay").addEventListener("click", () => {
+        orders = [];
+        saveOrders();
         renderOrders();
         renderReports();
-        document.getElementById("orderFeedback").textContent =
-          `Order ${orderId} local view mein add hua (Firestore error: ${err.code}).`;
-      }
-
-      if (document.getElementById("autoPrintToggle").checked) {
-        window.print();
-      }
-    });
-
-    document.getElementById("filterSetupSelect").addEventListener("change", renderOrders);
-
-    document.getElementById("ordersList").addEventListener("click", async (e) => {
-      const statusBtn = e.target.closest("[data-status]");
-      const printBtn = e.target.closest("[data-print-order]");
-      const card = e.target.closest("[data-select-order]");
-      const client = getClient();
-
-      if (statusBtn) {
-        const [oid, st] = statusBtn.dataset.status.split(":");
-        try {
-          await updateDoc(doc(db, "clients", client.id, "orders", oid), { status: st });
-        } catch {
-          const target = orders.find(o => o.id === oid);
-          if (target) { target.status = st; renderOrders(); }
-        }
-        return;
-      }
-
-      if (printBtn) {
-        selectedOrderId = printBtn.dataset.printOrder;
-        renderOrders();
-        window.print();
-        return;
-      }
-
-      if (card) {
-        selectedOrderId = card.dataset.selectOrder;
-        renderOrders();
-      }
-    });
-
-    document.getElementById("btnPrintClosing").addEventListener("click", () => window.print());
-
-    document.getElementById("btnResetDay").addEventListener("click", async () => {
-      if (!confirm("Kya aap is restaurant ke aaj ke tamam orders clear kar ke naya din shuru karna chahte hain?")) return;
-      const client = getClient();
-      for (const o of orders) {
-        try {
-          await deleteDoc(doc(db, "clients", client.id, "orders", o.id));
-        } catch {}
-      }
-      orders = [];
-      renderOrders();
-      renderReports();
-    });
-
-    // Admin Auth & Subscription Management
-    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("adminEmailInput").value.trim();
-      const pass = document.getElementById("adminPassInput").value;
-      const msgEl = document.getElementById("adminAuthMsg");
-      msgEl.textContent = "Logging in...";
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        msgEl.textContent = "";
-      } catch (err) {
-        msgEl.textContent = "Login failed: " + err.message;
-      }
-    });
-
-    document.getElementById("btnAdminLogout").addEventListener("click", async () => {
-      await signOut(auth);
-      isAdminView = false;
-      renderAll();
-    });
-
-    document.getElementById("addClientForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!adminUser) {
-        alert("Pehle Admin Login karein.");
-        return;
-      }
-      const name = document.getElementById("newRestName").value.trim();
-      const loc = document.getElementById("newRestLoc").value.trim();
-      const phone = document.getElementById("newRestPhone").value.trim();
-      const fee = Number(document.getElementById("newRestFee").value || 5000);
-      if (!name || !loc || !phone) return;
-
-      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
-      const newClient = {
-        id,
-        name,
-        location: loc,
-        phone,
-        monthlyFee: fee,
-        status: "ACTIVE",
-        expiresAt: Date.now() + 30 * DAY_MS
-      };
-
-      await setDoc(doc(db, "clients", id), newClient);
-      e.target.reset();
-      document.getElementById("newRestFee").value = "5000";
-    });
-
-    document.getElementById("subTableBody").addEventListener("click", async (e) => {
-      if (!adminUser) return;
-      const renewBtn = e.target.closest("[data-renew]");
-      const lockBtn = e.target.closest("[data-toggle-lock]");
-
-      if (renewBtn) {
-        const c = clients.find(x => x.id === renewBtn.dataset.renew);
-        if (c) {
-          const base = Math.max(Date.now(), Number(c.expiresAt || 0));
-          await updateDoc(doc(db, "clients", c.id), {
-            expiresAt: base + 30 * DAY_MS,
-            status: "ACTIVE"
-          });
-        }
-      }
-
-      if (lockBtn) {
-        const c = clients.find(x => x.id === lockBtn.dataset.toggleLock);
-        if (c) {
-          const nextStatus = c.status === "LOCKED" ? "ACTIVE" : "LOCKED";
-          await updateDoc(doc(db, "clients", c.id), { status: nextStatus });
-        }
-      }
-    });
-
-    document.getElementById("btnPrintPage").addEventListener("click", () => {
-  const domItems = [];
-  document.querySelectorAll("table tbody tr, .cart-item, .order-item").forEach((row) => {
-    const text = row.innerText.trim();
-    if (!text) return;
-    const priceMatch = text.match(/(?:Rs\.?\s*)?([0-9,]+(?:\.[0-9]+)?)\s*$/i);
-    const price = priceMatch ? Number(priceMatch[1].replace(/,/g, "")) : 0;
-    const namePart = priceMatch ? text.slice(0, priceMatch.index).trim() : text;
-    const qtyMatch = namePart.match(/^(\d+)\s*[x×]\s*(.+)$/i);
-    if (price > 0 || qtyMatch) {
-      domItems.push({
-        name: qtyMatch ? qtyMatch[2].trim() : namePart,
-        qty: qtyMatch ? Number(qtyMatch[1]) : 1,
-        price
       });
-    }
-  });
 
-  const fallbackCart = window.cart || window.currentOrderItems || window.selectedItems || [];
-  const itemsToPrint = domItems.length > 0 ? domItems : fallbackCart;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
 
-  fillAndPrintOrderReceipt({
-    orderId: window.currentOrderId || "ORD-LIVE",
-    setup: document.getElementById("clientSelect")?.selectedOptions?.[0]?.textContent?.trim() || "POS",
-    tableOrNote: document.getElementById("tableInput")?.value || document.getElementById("noteInput")?.value || "-",
-    items: itemsToPrint
-  });
-});
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
-    document.getElementById("btnInstall").addEventListener("click", async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-      } else {
-        alert("Chrome mein upar 3 dots (⋮) par tap karein aur 'Add to Home screen' ya 'Install app' select karein.");
-      }
-    });
-
-    renderAll();
-    subscribeClients();
-    subscribeOrdersForClient(selectedClientId);
- function fillAndPrintOrderReceipt(orderData = {}) {
-  const shopEl = document.getElementById("rcpt-shop");
-  const addrEl = document.getElementById("rcpt-address");
-  const metaEl = document.getElementById("rcpt-meta");
-  const itemsEl = document.getElementById("rcpt-items");
-  const totalEl = document.getElementById("rcpt-total");
-
-  // Agar orderData nahi diya gaya to page ke existing text/values se utha lein
-  const hdrTitle = document.getElementById("hdrTitle")?.textContent?.trim() || "BFC Food Center — POS";
-  const hdrSub = document.getElementById("hdrSub")?.textContent?.trim() || "J Area Korangi 5, Near Memon Institute, Karachi";
-
-  if (shopEl) shopEl.textContent = orderData.shopName || hdrTitle;
-  if (addrEl) addrEl.textContent = orderData.address || hdrSub;
-
-  if (metaEl) {
-    const timeStr = new Date().toLocaleString();
-    metaEl.innerHTML = `
-      <div>Order: <b>${orderData.orderId || "Current"}</b></div>
-      <div>Setup: <b>${orderData.setup || "-"}</b> | Info: <b>${orderData.tableOrNote || "-"}</b></div>
-      <div>${timeStr}</div>
-    `;
-  }
-
-  const items = Array.isArray(orderData.items) ? orderData.items : [];
-  let computedTotal = Number(orderData.total);
-
-  if (itemsEl) {
-    if (items.length > 0) {
-      let sum = 0;
-      itemsEl.innerHTML = items
-        .map((item) => {
-          const qty = Number(item.qty || item.quantity || 1);
-          const price = Number(item.price || item.rate || 0);
-          const lineTotal = qty * price;
-          sum += lineTotal;
-          return `
-            <div class="receipt-row">
-              <span>${qty}x ${item.name || item.title || "Item"}</span>
-              <span>Rs. ${lineTotal.toLocaleString()}</span>
-            </div>
-          `;
-        })
-        .join("");
-      if (!Number.isFinite(computedTotal) || computedTotal === 0) {
-        computedTotal = sum;
-      }
-    } else {
-      itemsEl.innerHTML = `<div class="receipt-row"><span>Koi item add nahi hai</span><span>Rs. 0</span></div>`;
-      if (!Number.isFinite(computedTotal)) computedTotal = 0;
-    }
-  }
-
-  if (totalEl) {
-    totalEl.textContent = `Rs. ${Number(computedTotal || 0).toLocaleString()}`;
-  }
-
-  window.print();
-}
-
-window.fillAndPrintOrderReceipt = fillAndPrintOrderReceipt;
-(() => {
-  const nativePrint = window.print.bind(window);
-  let isHandlingPrint = false;
-  const LAST_ORDER_KEY = "sufidesk_placed_order_v2";
-
-  function calcTotal(items) {
-    if (!Array.isArray(items)) return 0;
-    return items.reduce((sum, item) => {
-      const qty = Number(item.qty ?? item.quantity ?? 1) || 1;
-      const price = Number(item.price ?? item.unitPrice ?? item.amount ?? 0) || 0;
-      return sum + qty * price;
-    }, 0);
-  }
-
-  function savePlacedOrder(data) {
-    if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
-    const total = Number(data.total) > 0 ? Number(data.total) : calcTotal(data.items);
-    const clean = {
-      orderId: data.orderId || data.id || window.currentOrderId || "ORD-LIVE",
-      setup: data.setup || document.querySelector("select")?.selectedOptions?.[0]?.textContent?.trim() || "SufiDesk",
-      tableOrNote: data.tableOrNote || data.table || data.note || "-",
-      items: data.items,
-      total
-    };
-    window.__lastPlacedOrder = clean;
-    try {
-      localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(clean));
-    } catch (_) {}
-  }
-
-  function getStoredOrder() {
-    if (window.__lastPlacedOrder && Array.isArray(window.__lastPlacedOrder.items) && window.__lastPlacedOrder.items.length > 0) {
-      return window.__lastPlacedOrder;
-    }
-    try {
-      const raw = localStorage.getItem(LAST_ORDER_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
-          return parsed;
+      document.getElementById("btnInstall").addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt = null;
+        } else {
+          alert("Chrome menu (⋮) se 'Install app' ya 'Add to Home screen' dabayein.");
         }
-      }
-    } catch (_) {}
-    return null;
-  }
+      });
 
-  function scrapeOrderFromDom() {
-    const billText = (document.getElementById("billPreview")?.textContent || "").trim();
-    const sourceText = billText || (document.querySelector("main")?.innerText || document.body.innerText || "");
-    const lines = sourceText.split("\n").map((l) => l.trim()).filter(Boolean);
-
-    const items = [];
-    let detectedTotal = 0;
-
-    for (const line of lines) {
-      if (/^(Print View|Save|Clear|Add|Menu|Orders|Kitchen Print|Reception Print|Place Order)/i.test(line)) continue;
-
-      const totMatch = line.match(/(?:Total(?:\s*Bill)?|Grand\s*Total)\s*:?\s*(?:Rs\.?\s*)?([0-9,]+(?:\.[0-9]+)?)/i);
-      if (totMatch) {
-        detectedTotal = Math.max(detectedTotal, Number(totMatch[1].replace(/,/g, "")));
-        continue;
-      }
-
-      const pMatch = line.match(/(?:Rs\.?\s*)?([0-9,]+(?:\.[0-9]+)?)\s*$/i);
-      if (pMatch) {
-        const amt = Number(pMatch[1].replace(/,/g, ""));
-        const lbl = line.slice(0, pMatch.index).replace(/[-–:|]+$/, "").trim();
-        if (lbl && amt > 0) {
-          const qMatch = lbl.match(/^(\d+)\s*[x×]\s*(.+)$/i);
-          items.push({
-            name: qMatch ? qMatch[2].trim() : lbl,
-            qty: qMatch ? Number(qMatch[1]) : 1,
-            price: amt
-          });
-        }
-      }
-    }
-
-    const total = detectedTotal > 0 ? detectedTotal : calcTotal(items);
-    return {
-      orderId: window.currentOrderId || "ORD-LIVE",
-      setup: document.querySelector("select")?.selectedOptions?.[0]?.textContent?.trim() || "SufiDesk",
-      tableOrNote: document.querySelector("input[type='text']")?.value || "-",
-      items,
-      total
-    };
-  }
-
-  // Jab bhi order place/save button click ho, us waqt screen/DOM se order snapshot save kar lo
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button, [role='button'], input[type='submit']");
-    if (!btn) return;
-    const label = (btn.innerText || btn.value || "").trim();
-    if (/place\s*order|submit\s*order|save\s*order|confirm\s*order/i.test(label)) {
-      const snap = scrapeOrderFromDom();
-      if (snap.items.length > 0 || snap.total > 0) {
-        savePlacedOrder(snap);
-      }
-    }
-  }, true);
-
-  window.print = function () {
-    if (isHandlingPrint) {
-      nativePrint();
-      return;
-    }
-
-    const live = scrapeOrderFromDom();
-    if (live.items.length > 0 || live.total > 0) {
-      savePlacedOrder(live);
-    }
-
-    const bestOrder = (live.items.length > 0 || live.total > 0) ? live : (getStoredOrder() || live);
-
-    if (typeof window.fillAndPrintOrderReceipt === "function") {
-      isHandlingPrint = true;
-      try {
-        window.fillAndPrintOrderReceipt(bestOrder);
-        return;
-      } finally {
-        setTimeout(() => {
-          isHandlingPrint = false;
-        }, 300);
-      }
-    }
-
-    nativePrint();
-  };
-})();
-    
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
-}
-</script>
-
-<script>
-(function () {
-  function activateTab(tabId) {
-    var panels = document.querySelectorAll(".tab-panel, [id$='Tab']");
-    panels.forEach(function (panel) {
-      panel.classList.remove("active");
-      panel.style.display = "none";
-    });
-
-    var target = document.getElementById(tabId);
-    if (target) {
-      target.classList.add("active");
-      target.style.display = "block";
-    }
-
-    var buttons = document.querySelectorAll("button, [role='tab'], .tab-btn, .nav-tab");
-    buttons.forEach(function (btn) {
-      btn.classList.remove("active");
-    });
-
-    buttons.forEach(function (btn) {
-      var dt = btn.getAttribute("data-tab") || btn.getAttribute("onclick") || "";
-      var txt = (btn.textContent || "").toLowerCase();
-      if (
-        (tabId === "receptionTab" && (dt.indexOf("reception") !== -1 || txt.indexOf("reception") !== -1)) ||
-        (tabId === "reportsTab" && (dt.indexOf("report") !== -1 || txt.indexOf("report") !== -1)) ||
-        (tabId !== "receptionTab" && tabId !== "reportsTab" && (dt.indexOf("order") !== -1 || txt.indexOf("order") !== -1))
-      ) {
-        btn.classList.add("active");
-      }
-    });
-  }
-
-  document.addEventListener("click", function (e) {
-    var el = e.target.closest("button, [role='tab'], .tab-btn, .nav-tab, [data-tab]");
-    if (!el) return;
-
-    var raw = (el.getAttribute("data-tab") || el.getAttribute("onclick") || el.textContent || "").toLowerCase();
-    if (raw.indexOf("reception") !== -1 || raw.indexOf("print") !== -1) {
-      activateTab("receptionTab");
-    } else if (raw.indexOf("report") !== -1 || raw.indexOf("closing") !== -1) {
-      activateTab("reportsTab");
-    } else if (raw.indexOf("order") !== -1 || raw.indexOf("setup") !== -1) {
-      var orderPanel = document.getElementById("orderTab") || document.getElementById("ordersTab");
-      activateTab(orderPanel ? orderPanel.id : "orderTab");
-    }
-  }, true);
-
-  window.switchTab = activateTab;
-})();
-</script>
-  
+      initTables();
+      renderCategories();
+      renderMenu();
+      renderCart();
+      updateCartMeta();
+      renderReports();
+    })();
+  </script>
 </body>
 </html>
