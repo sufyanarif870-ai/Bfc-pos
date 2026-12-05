@@ -1,4 +1,4 @@
-const CACHE_NAME = "dineza-pos-v2";
+const CACHE_NAME = "dineza-pos-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
