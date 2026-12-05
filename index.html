@@ -1657,6 +1657,57 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
+<script>
+(function () {
+  function activateTab(tabId) {
+    var panels = document.querySelectorAll(".tab-panel, [id$='Tab']");
+    panels.forEach(function (panel) {
+      panel.classList.remove("active");
+      panel.style.display = "none";
+    });
+
+    var target = document.getElementById(tabId);
+    if (target) {
+      target.classList.add("active");
+      target.style.display = "block";
+    }
+
+    var buttons = document.querySelectorAll("button, [role='tab'], .tab-btn, .nav-tab");
+    buttons.forEach(function (btn) {
+      btn.classList.remove("active");
+    });
+
+    buttons.forEach(function (btn) {
+      var dt = btn.getAttribute("data-tab") || btn.getAttribute("onclick") || "";
+      var txt = (btn.textContent || "").toLowerCase();
+      if (
+        (tabId === "receptionTab" && (dt.indexOf("reception") !== -1 || txt.indexOf("reception") !== -1)) ||
+        (tabId === "reportsTab" && (dt.indexOf("report") !== -1 || txt.indexOf("report") !== -1)) ||
+        (tabId !== "receptionTab" && tabId !== "reportsTab" && (dt.indexOf("order") !== -1 || txt.indexOf("order") !== -1))
+      ) {
+        btn.classList.add("active");
+      }
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("button, [role='tab'], .tab-btn, .nav-tab, [data-tab]");
+    if (!el) return;
+
+    var raw = (el.getAttribute("data-tab") || el.getAttribute("onclick") || el.textContent || "").toLowerCase();
+    if (raw.indexOf("reception") !== -1 || raw.indexOf("print") !== -1) {
+      activateTab("receptionTab");
+    } else if (raw.indexOf("report") !== -1 || raw.indexOf("closing") !== -1) {
+      activateTab("reportsTab");
+    } else if (raw.indexOf("order") !== -1 || raw.indexOf("setup") !== -1) {
+      var orderPanel = document.getElementById("orderTab") || document.getElementById("ordersTab");
+      activateTab(orderPanel ? orderPanel.id : "orderTab");
+    }
+  }, true);
+
+  window.switchTab = activateTab;
+})();
+</script>
   
 </body>
 </html>
