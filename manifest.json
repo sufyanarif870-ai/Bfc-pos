@@ -1,7 +1,7 @@
 {
   "name": "DINEZA POS",
   "short_name": "DINEZA POS",
-  "description": "Restaurant POS, Kitchen KOT & Reception Billing System",
+  "description": "Restaurant POS, Kitchen KOT &amp; Reception Billing System",
   "start_url": "/Bfc-pos/",
   "scope": "/Bfc-pos/",
   "display": "standalone",
