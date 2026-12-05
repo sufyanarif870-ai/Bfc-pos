@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#b91c1c" />
-  <title>BFC POS & Subscription Platform</title>
+  <title>BFC Food Center — POS & Subscription Platform</title>
   <link rel="manifest" href="manifest.json" />
   <script>
     if ("serviceWorker" in navigator) {
@@ -37,7 +37,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
     header {
@@ -51,7 +51,7 @@
     }
 
     .top-bar {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -87,7 +87,7 @@
       background: #ffffff;
       color: #0f172a;
       font-weight: 700;
-      min-width: 165px;
+      min-width: 175px;
     }
 
     button {
@@ -106,10 +106,11 @@
     .btn-primary:hover { background: var(--brand-dark); }
     .btn-ok { background: var(--ok); color: #fff; }
     .btn-warn { background: var(--warn); color: #fff; }
+    .btn-bad { background: var(--bad); color: #fff; }
     .btn-soft { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
 
     .tabs {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 14px auto 0;
       padding: 0 14px;
       display: flex;
@@ -134,7 +135,7 @@
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 14px auto 0;
       padding: 0 14px;
     }
@@ -144,6 +145,12 @@
       grid-template-columns: 1.55fr 1fr;
       gap: 14px;
       align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
     }
 
     @media (max-width: 860px) {
@@ -227,6 +234,7 @@
 
     .item-cat { font-size: 0.72rem; color: var(--brand); font-weight: 700; }
     .item-name { font-size: 0.92rem; font-weight: 700; }
+    .item-ur { font-size: 0.8rem; color: var(--muted); }
     .item-price { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
 
     .cart-row {
@@ -300,6 +308,7 @@
     .b-new { background: var(--warn-bg); color: var(--warn); }
     .b-prep { background: #dbeafe; color: #1d4ed8; }
     .b-done { background: var(--ok-bg); color: var(--ok); }
+    .b-exp { background: var(--bad-bg); color: var(--bad); }
 
     .kpi-grid {
       display: grid;
@@ -359,6 +368,16 @@
       font-size: 1.15rem;
       font-weight: 800;
       color: #4ade80;
+    }
+
+    .lock-banner {
+      background: var(--bad-bg);
+      border: 1px solid #fca5a5;
+      color: var(--bad);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      text-align: center;
     }
 
     .status-strip {
@@ -432,14 +451,12 @@
   <header>
     <div class="top-bar">
       <div class="brand">
-        <h1 id="hdrTitle">BFC POS & Subscription Platform</h1>
-        <p id="hdrSub">J Area Korangi 5, Near Memon Institute, Karachi • Ready</p>
+        <h1 id="hdrTitle">BFC Food Center — POS</h1>
+        <p id="hdrSub">J Area Korangi 5, Near Memon Institute, Karachi • 0317-7722667</p>
       </div>
       <div class="controls-top">
-        <select id="clientSelect" title="Select Restaurant Client">
-          <option value="BFC Main Branch">BFC Main Branch</option>
-          <option value="BFC Korangi">BFC Korangi</option>
-        </select>
+        <select id="clientSelect" title="Select Restaurant Client"></select>
+        <button class="btn-ghost" id="btnModeToggle" type="button">Subscription Admin</button>
         <button class="btn-ghost" id="btnInstall" type="button">Install App</button>
         <button class="btn-light" id="btnPrintPage" type="button">Print View</button>
       </div>
@@ -454,11 +471,20 @@
 
   <main class="container">
     <div class="status-strip" id="syncStatusStrip">
-      <span id="cloudStatusText">Status: Local POS Ready</span>
-      <span id="modeBadgeText">View: Restaurant Client POS</span>
+      <span id="cloudStatusText">Branch: BFC Food Center • Daily & Month-End Ledger Active</span>
+      <span id="modeBadgeText">View: Client POS</span>
     </div>
 
-    <section id="orderTab" class="tab-panel">
+    <div id="lockNotice" class="lock-banner hidden">
+      <h3>Subscription Expired / Locked</h3>
+      <p id="lockReasonText" style="margin:6px 0 12px;">
+        Is restaurant ki subscription expire ya lock ho gayi hai. Bara-e-karam subscription renew karwayein taake POS dobara chal sakay.
+      </p>
+      <button class="btn-primary" id="btnLockAdminLogin" type="button">Admin Login (Subscription Control)</button>
+    </div>
+
+    <!-- TAB 1: ORDER & SETUPS -->
+    <section id="orderTab" class="tab-panel client-pos-view">
       <div class="grid-2">
         <div class="card">
           <h2>1. Setup Select Karein</h2>
@@ -498,7 +524,8 @@
       </div>
     </section>
 
-    <section id="receptionTab" class="tab-panel hidden">
+    <!-- TAB 2: RECEPTION & AUTO PRINT -->
+    <section id="receptionTab" class="tab-panel client-pos-view hidden">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <h2>Reception & Kitchen Orders</h2>
@@ -529,16 +556,17 @@
       </div>
     </section>
 
-    <section id="reportsTab" class="tab-panel hidden">
+    <!-- TAB 3: REPORTS, DAY CLOSING & MONTH-END HISTORY -->
+    <section id="reportsTab" class="tab-panel client-pos-view hidden">
       <div class="kpi-grid">
-        <div class="kpi"><div class="lbl">Family Setup Sale</div><div class="val" id="kpiFamily">Rs. 0</div></div>
-        <div class="kpi"><div class="lbl">Online Setup Sale</div><div class="val" id="kpiOnline">Rs. 0</div></div>
-        <div class="kpi"><div class="lbl">Cash Counter Sale</div><div class="val" id="kpiCash">Rs. 0</div></div>
-        <div class="kpi"><div class="lbl">Total Orders</div><div class="val" id="kpiOrders">0</div></div>
+        <div class="kpi"><div class="lbl">Today Family Sale</div><div class="val" id="kpiFamily">Rs. 0</div></div>
+        <div class="kpi"><div class="lbl">Today Online Sale</div><div class="val" id="kpiOnline">Rs. 0</div></div>
+        <div class="kpi"><div class="lbl">Today Cash Sale</div><div class="val" id="kpiCash">Rs. 0</div></div>
+        <div class="kpi"><div class="lbl">Today Orders</div><div class="val" id="kpiOrders">0</div></div>
       </div>
 
       <div class="card">
-        <h2>Item-Wise Sales Report</h2>
+        <h2>Today Item-Wise Sold Report</h2>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -555,7 +583,7 @@
       </div>
 
       <div class="closing-box">
-        <h3>End-of-Day Total Sales Summary (Restaurant Closing)</h3>
+        <h3>End-of-Day Total Sales Summary (Save & Reset Day)</h3>
         <div class="closing-row"><span>Family Setup Total:</span><span id="closeFamily">Rs. 0</span></div>
         <div class="closing-row"><span>Online Setup Total:</span><span id="closeOnline">Rs. 0</span></div>
         <div class="closing-row"><span>Cash Counter Total:</span><span id="closeCash">Rs. 0</span></div>
@@ -564,7 +592,107 @@
         <div class="closing-grand"><span>GRAND TOTAL DAILY SALE:</span><span id="closeGrand">Rs. 0</span></div>
         <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn-light" id="btnPrintClosing" type="button">Print Day Closing</button>
-          <button class="btn-warn" id="btnResetDay" type="button">New Day / Reset Orders</button>
+          <button class="btn-ok" id="btnSaveAndCloseDay" type="button">Save Day & Start New Day</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <h2>Month-End Saved Daily Sold Archive</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <label style="font-size:0.84rem; font-weight:700;">
+              Month Filter:
+              <input id="monthFilterInput" type="month" />
+            </label>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Selected Month Total Sale</div><div class="val" id="kpiMonthSale">Rs. 0</div></div>
+          <div class="kpi"><div class="lbl">Selected Month Items Sold</div><div class="val" id="kpiMonthItems">0</div></div>
+          <div class="kpi"><div class="lbl">Closed Days Count</div><div class="val" id="kpiMonthDays">0</div></div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Orders</th>
+                <th>Items Sold</th>
+                <th>Sold Items Summary</th>
+                <th>Day Sale</th>
+              </tr>
+            </thead>
+            <tbody id="monthlyArchiveBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER / SUBSCRIPTION ADMIN PANEL -->
+    <section id="adminPanel" class="hidden">
+      <div id="adminLoginCard" class="card">
+        <h2>Subscription Admin Login (Sirf Aapke Liye)</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Apna Admin Email aur Password darj karein taake clients ke subscription plans, expiry, aur lock status control kar sakein.
+        </p>
+        <form id="adminLoginForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+          <input id="adminEmailInput" type="email" placeholder="Admin Email (e.g. admin@bfcpos.pk)" required />
+          <input id="adminPassInput" type="password" placeholder="Admin Password" required />
+          <button class="btn-primary" type="submit">Login to Subscription Panel</button>
+        </form>
+        <p id="adminAuthMsg" style="margin-top:8px; font-size:0.84rem; color:var(--bad); font-weight:700;"></p>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2>Master Subscription & Client Control</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-soft" id="btnBackToPos" type="button">Back to POS</button>
+            <button class="btn-warn" id="btnAdminLogout" type="button">Logout Admin</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Active Clients</div><div class="val" id="kpiActiveClients">0</div></div>
+          <div class="kpi"><div class="lbl">Monthly Revenue (MRR)</div><div class="val" id="kpiMrr">Rs. 0</div></div>
+          <div class="kpi"><div class="lbl">Expired / Locked</div><div class="val" id="kpiExpired">0</div></div>
+        </div>
+
+        <div class="card">
+          <h3>Add New Restaurant Client Subscription</h3>
+          <form id="addClientForm" class="grid-3" style="margin-top:8px;">
+            <input id="newClientName" type="text" placeholder="Restaurant / Branch Name" required />
+            <input id="newClientPlan" type="text" placeholder="Plan (e.g. Monthly Pro)" value="Monthly Pro" required />
+            <input id="newClientFee" type="number" placeholder="Monthly Fee (Rs.)" value="5500" required />
+            <input id="newClientExpiry" type="date" required />
+            <select id="newClientStatus">
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="LOCKED">LOCKED</option>
+              <option value="EXPIRED">EXPIRED</option>
+            </select>
+            <button class="btn-primary" type="submit">+ Add Subscription Client</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>All Clients & Subscription Controls</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Client Name</th>
+                  <th>Plan</th>
+                  <th>Monthly Fee</th>
+                  <th>Expiry Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="clientsAdminBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -573,7 +701,7 @@
   <div id="order-receipt">
     <div class="receipt-box">
       <div class="receipt-header">
-        <strong id="rcptTitle">BFC POS RECEIPT</strong>
+        <strong id="rcptTitle">BFC FOOD CENTER RECEIPT</strong>
       </div>
       <div class="receipt-row"><span id="rcptMetaLeft">Order</span><span id="rcptMetaRight">Setup</span></div>
       <div class="receipt-items" id="rcptItems"></div>
@@ -583,42 +711,188 @@
 
   <script>
     (function () {
+      const ADMIN_EMAIL = "admin@bfcpos.pk";
+      const ADMIN_PASS = "Admin@123";
+
       const MENU_ITEMS = [
-        { id: 1, name: "Zinger Burger", cat: "Fast Food", price: 550 },
-        { id: 2, name: "Chicken Broast (Quarter)", cat: "Fast Food", price: 680 },
-        { id: 3, name: "Chicken Karahi (Half)", cat: "BBQ & Karahi", price: 1650 },
-        { id: 4, name: "Chicken Malai Boti", cat: "BBQ & Karahi", price: 950 },
-        { id: 5, name: "Chicken Biryani", cat: "Rice & Rolls", price: 480 },
-        { id: 6, name: "Zinger Paratha Roll", cat: "Rice & Rolls", price: 520 },
-        { id: 7, name: "Cold Drink (Regular)", cat: "Drinks", price: 150 },
-        { id: 8, name: "Mineral Water (Large)", cat: "Drinks", price: 120 }
+        { id: 1, name: "Deal 01 (Zinger + Roll + Fries/Drink)", ur: "ڈیل 01", cat: "Deals", price: 450 },
+        { id: 2, name: "Deal 02 (Broast + Drink)", ur: "ڈیل 02", cat: "Deals", price: 580 },
+        { id: 3, name: "Zinger Burger", ur: "زنگر برگر", cat: "Burgers", price: 550 },
+        { id: 4, name: "Chicken Broast (Quarter)", ur: "چکن بروسٹ", cat: "Broast", price: 680 },
+        { id: 5, name: "Chicken Karahi (Half)", ur: "چکن کڑاہی", cat: "Karahi", price: 1650 },
+        { id: 6, name: "Zinger Paratha Roll", ur: "پراٹھا رول", cat: "Rolls", price: 520 },
+        { id: 7, name: "Cold Drink (Regular)", ur: "کولڈ ڈرنک", cat: "Drinks", price: 150 },
+        { id: 8, name: "Mineral Water (Large)", ur: "منرل واٹر", cat: "Drinks", price: 120 }
       ];
+
+      const DEFAULT_CLIENTS = [
+        { id: "bfc-main", name: "BFC Food Center", plan: "Monthly Pro", fee: 6000, expiry: "2027-01-31", status: "ACTIVE" },
+        { id: "bfc-korangi", name: "BFC Korangi Branch", plan: "Monthly Standard", fee: 5000, expiry: "2027-01-15", status: "ACTIVE" }
+      ];
+
+      let clients = JSON.parse(localStorage.getItem("bfc_clients_v2") || "null") || DEFAULT_CLIENTS;
+      let activeClientId = localStorage.getItem("bfc_active_client_v2") || clients[0].id;
+      let isAdminLoggedIn = localStorage.getItem("bfc_admin_auth_v2") === "1";
 
       let currentSetup = "FAMILY";
       let currentCategory = "All";
       let cart = [];
-      let orders = JSON.parse(localStorage.getItem("bfc_pos_orders_v1") || "[]");
       let deferredPrompt = null;
 
-      function saveOrders() {
-        localStorage.setItem("bfc_pos_orders_v1", JSON.stringify(orders));
+      function saveClients() {
+        localStorage.setItem("bfc_clients_v2", JSON.stringify(clients));
+        localStorage.setItem("bfc_active_client_v2", activeClientId);
+      }
+
+      function getActiveClient() {
+        return clients.find((c) => c.id === activeClientId) || clients[0];
+      }
+
+      function ordersKey() {
+        return "bfc_day_orders_" + getActiveClient().id;
+      }
+
+      function archiveKey() {
+        return "bfc_month_archive_" + getActiveClient().id;
+      }
+
+      function getOrders() {
+        return JSON.parse(localStorage.getItem(ordersKey()) || "[]");
+      }
+
+      function setOrders(list) {
+        localStorage.setItem(ordersKey(), JSON.stringify(list));
+      }
+
+      function getArchive() {
+        return JSON.parse(localStorage.getItem(archiveKey()) || "[]");
+      }
+
+      function setArchive(list) {
+        localStorage.setItem(archiveKey(), JSON.stringify(list));
       }
 
       function formatRs(num) {
         return "Rs. " + Number(num || 0).toLocaleString();
       }
 
+      function todayIso() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function isClientBlocked(client) {
+        if (!client) return false;
+        if (client.status === "LOCKED" || client.status === "EXPIRED") return true;
+        if (client.expiry && client.expiry < todayIso()) return true;
+        return false;
+      }
+
+      function renderClientSelector() {
+        const sel = document.getElementById("clientSelect");
+        sel.innerHTML = "";
+        clients.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.name + (isClientBlocked(c) ? " [LOCKED]" : "");
+          if (c.id === activeClientId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      function applySubscriptionAccess() {
+        const client = getActiveClient();
+        const blocked = isClientBlocked(client);
+        const adminOpen = !document.getElementById("adminPanel").classList.contains("hidden");
+
+        document.getElementById("hdrTitle").textContent = `${client.name} — POS`;
+        document.getElementById("cloudStatusText").textContent =
+          `Branch: ${client.name} • Plan: ${client.plan} (${client.status}) • Exp: ${client.expiry || "N/A"}`;
+
+        if (adminOpen) {
+          document.getElementById("lockNotice").classList.add("hidden");
+          document.getElementById("clientTabsBar").classList.add("hidden");
+          document.querySelectorAll(".client-pos-view").forEach((el) => el.classList.add("hidden"));
+          document.getElementById("modeBadgeText").textContent = "View: Subscription Admin";
+          return;
+        }
+
+        document.getElementById("clientTabsBar").classList.remove("hidden");
+        document.getElementById("modeBadgeText").textContent = `View: Client POS (${client.name})`;
+
+        if (blocked) {
+          document.getElementById("lockNotice").classList.remove("hidden");
+          document.getElementById("lockReasonText").textContent =
+            `${client.name} ki subscription (${client.status}, Expiry: ${client.expiry || "N/A"}) expire ya lock ho chuki hai. Renew karwayein taake POS dobara chale.`;
+          document.querySelectorAll(".client-pos-view").forEach((el) => el.classList.add("hidden"));
+        } else {
+          document.getElementById("lockNotice").classList.add("hidden");
+          const activeTabBtn = document.querySelector(".tab-btn.active");
+          const currentTabId = activeTabBtn ? activeTabBtn.getAttribute("data-tab") : "orderTab";
+          document.querySelectorAll(".client-pos-view").forEach((panel) => {
+            panel.classList.toggle("hidden", panel.id !== currentTabId);
+          });
+        }
+      }
+
       function switchTab(tabId) {
+        document.getElementById("adminPanel").classList.add("hidden");
         document.querySelectorAll(".tab-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
         });
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.classList.toggle("hidden", panel.id !== tabId);
-        });
+        applySubscriptionAccess();
         if (tabId === "receptionTab") renderOrders();
-        if (tabId === "reportsTab") renderReports();
+        if (tabId === "reportsTab") {
+          renderReports();
+          renderMonthArchive();
+        }
       }
       window.switchTab = switchTab;
+
+      function openAdminView() {
+        document.getElementById("adminPanel").classList.remove("hidden");
+        if (isAdminLoggedIn) {
+          document.getElementById("adminLoginCard").classList.add("hidden");
+          document.getElementById("adminDashboard").classList.remove("hidden");
+          renderAdminDashboard();
+        } else {
+          document.getElementById("adminLoginCard").classList.remove("hidden");
+          document.getElementById("adminDashboard").classList.add("hidden");
+        }
+        applySubscriptionAccess();
+      }
+
+      function renderAdminDashboard() {
+        const activeCount = clients.filter((c) => !isClientBlocked(c)).length;
+        const expiredCount = clients.filter((c) => isClientBlocked(c)).length;
+        const mrr = clients
+          .filter((c) => !isClientBlocked(c))
+          .reduce((sum, c) => sum + Number(c.fee || 0), 0);
+
+        document.getElementById("kpiActiveClients").textContent = String(activeCount);
+        document.getElementById("kpiMrr").textContent = formatRs(mrr);
+        document.getElementById("kpiExpired").textContent = String(expiredCount);
+
+        const tbody = document.getElementById("clientsAdminBody");
+        tbody.innerHTML = "";
+        clients.forEach((c) => {
+          const blocked = isClientBlocked(c);
+          const badgeClass = blocked ? "b-exp" : "b-done";
+          const displayStatus = blocked ? (c.status === "LOCKED" ? "LOCKED" : "EXPIRED") : "ACTIVE";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${c.name}</strong></td>
+            <td>${c.plan}</td>
+            <td>${formatRs(c.fee)}</td>
+            <td><input type="date" class="client-exp-input" data-id="${c.id}" value="${c.expiry || ""}" /></td>
+            <td><span class="badge ${badgeClass}">${displayStatus}</span></td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-ok toggle-lock-btn" data-id="${c.id}">${blocked ? "Unlock / Active" : "Lock / Hold"}</button>
+              <button type="button" class="btn-soft renew-30-btn" data-id="${c.id}">+30 Days</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
 
       function initTables() {
         const sel = document.getElementById("tableSelect");
@@ -674,6 +948,7 @@
             <div>
               <div class="item-cat">${item.cat}</div>
               <div class="item-name">${item.name}</div>
+              ${item.ur ? `<div class="item-ur">${item.ur}</div>` : ""}
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span class="item-price">${formatRs(item.price)}</span>
@@ -731,15 +1006,16 @@
       }
 
       function prepareReceiptAndPreviews(order) {
+        const client = getActiveClient();
         const itemsText = order.items.map((i) => `${i.name} x${i.qty} = ${formatRs(i.price * i.qty)}`).join("\n");
         document.getElementById("kotPreview").textContent =
           `KITCHEN ORDER TICKET (KOT)\nOrder #${order.id} | ${order.setup}\nInfo: ${order.info}\nTime: ${order.time}\n------------------------\n` +
           order.items.map((i) => `[ ] ${i.qty}x  ${i.name}`).join("\n");
 
         document.getElementById("billPreview").textContent =
-          `RECEPTION BILL\n${document.getElementById("clientSelect").value}\nOrder #${order.id} | ${order.setup}\nInfo: ${order.info}\nTime: ${order.time}\n------------------------\n${itemsText}\n------------------------\nTOTAL: ${formatRs(order.total)}`;
+          `RECEPTION BILL\n${client.name}\nOrder #${order.id} | ${order.setup}\nInfo: ${order.info}\nTime: ${order.time}\n------------------------\n${itemsText}\n------------------------\nTOTAL: ${formatRs(order.total)}`;
 
-        document.getElementById("rcptTitle").textContent = `${document.getElementById("clientSelect").value} - #${order.id}`;
+        document.getElementById("rcptTitle").textContent = `${client.name} - #${order.id}`;
         document.getElementById("rcptMetaLeft").textContent = `${order.setup} (${order.info})`;
         document.getElementById("rcptMetaRight").textContent = order.time;
         document.getElementById("rcptItems").innerHTML = order.items
@@ -749,6 +1025,10 @@
       }
 
       function placeOrder() {
+        if (isClientBlocked(getActiveClient())) {
+          applySubscriptionAccess();
+          return;
+        }
         if (!cart.length) {
           document.getElementById("orderFeedback").textContent = "Pehle koi item add karein.";
           return;
@@ -766,8 +1046,9 @@
           time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
         };
 
-        orders.unshift(order);
-        saveOrders();
+        const list = getOrders();
+        list.unshift(order);
+        setOrders(list);
         prepareReceiptAndPreviews(order);
 
         cart = [];
@@ -782,12 +1063,13 @@
       }
 
       function renderOrders() {
+        const orders = getOrders();
         const filter = document.getElementById("filterSetupSelect").value;
         const wrap = document.getElementById("ordersList");
         const list = filter === "ALL" ? orders : orders.filter((o) => o.setup === filter);
 
         if (!list.length) {
-          wrap.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Abhi koi order mojood nahi hai.</p>';
+          wrap.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Aaj abhi koi order place nahi hua.</p>';
           return;
         }
 
@@ -813,7 +1095,7 @@
         });
       }
 
-      function renderReports() {
+      function computeDaySummary(orders) {
         let fam = 0, onl = 0, cash = 0, itemsCount = 0;
         const itemMap = {};
 
@@ -830,27 +1112,101 @@
           });
         });
 
-        const grand = fam + onl + cash;
-        document.getElementById("kpiFamily").textContent = formatRs(fam);
-        document.getElementById("kpiOnline").textContent = formatRs(onl);
-        document.getElementById("kpiCash").textContent = formatRs(cash);
-        document.getElementById("kpiOrders").textContent = String(orders.length);
+        return { fam, onl, cash, grand: fam + onl + cash, itemsCount, ordersCount: orders.length, itemMap };
+      }
 
-        document.getElementById("closeFamily").textContent = formatRs(fam);
-        document.getElementById("closeOnline").textContent = formatRs(onl);
-        document.getElementById("closeCash").textContent = formatRs(cash);
-        document.getElementById("closeItems").textContent = String(itemsCount);
-        document.getElementById("closeOrders").textContent = String(orders.length);
-        document.getElementById("closeGrand").textContent = formatRs(grand);
+      function renderReports() {
+        const orders = getOrders();
+        const s = computeDaySummary(orders);
+
+        document.getElementById("kpiFamily").textContent = formatRs(s.fam);
+        document.getElementById("kpiOnline").textContent = formatRs(s.onl);
+        document.getElementById("kpiCash").textContent = formatRs(s.cash);
+        document.getElementById("kpiOrders").textContent = String(s.ordersCount);
+
+        document.getElementById("closeFamily").textContent = formatRs(s.fam);
+        document.getElementById("closeOnline").textContent = formatRs(s.onl);
+        document.getElementById("closeCash").textContent = formatRs(s.cash);
+        document.getElementById("closeItems").textContent = String(s.itemsCount);
+        document.getElementById("closeOrders").textContent = String(s.ordersCount);
+        document.getElementById("closeGrand").textContent = formatRs(s.grand);
 
         const tbody = document.getElementById("itemSalesBody");
-        const rows = Object.values(itemMap);
+        const rows = Object.values(s.itemMap);
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Abhi koi sale record nahi hai.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Aaj koi sale record nahi hai.</td></tr>';
           return;
         }
         tbody.innerHTML = rows
           .map((r) => `<tr><td>${r.name}</td><td>${r.cat}</td><td>${r.qty}</td><td>${formatRs(r.amount)}</td></tr>`)
+          .join("");
+      }
+
+      function saveDayToMonthArchive() {
+        const orders = getOrders();
+        if (!orders.length) {
+          alert("Aaj ka koi order nahi hai save karne ke liye.");
+          return;
+        }
+        const s = computeDaySummary(orders);
+        const soldSummary = Object.values(s.itemMap)
+          .map((i) => `${i.name} (${i.qty})`)
+          .join(", ");
+
+        const record = {
+          id: Date.now(),
+          date: todayIso(),
+          ordersCount: s.ordersCount,
+          itemsCount: s.itemsCount,
+          soldSummary,
+          totalSale: s.grand
+        };
+
+        const archive = getArchive();
+        archive.unshift(record);
+        setArchive(archive);
+        setOrders([]);
+
+        renderOrders();
+        renderReports();
+        renderMonthArchive();
+        alert(`Aaj ki sale (${formatRs(s.grand)}) month-end archive mein save ho gayi aur naya din shuru ho gaya.`);
+      }
+
+      function renderMonthArchive() {
+        const monthInput = document.getElementById("monthFilterInput");
+        if (!monthInput.value) {
+          monthInput.value = todayIso().slice(0, 7);
+        }
+        const selectedMonth = monthInput.value;
+        const archive = getArchive();
+        const filtered = selectedMonth
+          ? archive.filter((r) => (r.date || "").startsWith(selectedMonth))
+          : archive;
+
+        const monthSale = filtered.reduce((sum, r) => sum + Number(r.totalSale || 0), 0);
+        const monthItems = filtered.reduce((sum, r) => sum + Number(r.itemsCount || 0), 0);
+
+        document.getElementById("kpiMonthSale").textContent = formatRs(monthSale);
+        document.getElementById("kpiMonthItems").textContent = String(monthItems);
+        document.getElementById("kpiMonthDays").textContent = String(filtered.length);
+
+        const tbody = document.getElementById("monthlyArchiveBody");
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Is month ka koi saved day record nahi hai.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((r) => `
+            <tr>
+              <td><strong>${r.date}</strong></td>
+              <td>${r.ordersCount}</td>
+              <td>${r.itemsCount}</td>
+              <td>${r.soldSummary || "-"}</td>
+              <td><strong>${formatRs(r.totalSale)}</strong></td>
+            </tr>
+          `)
           .join("");
       }
 
@@ -884,20 +1240,128 @@
 
         const prevBtn = e.target.closest(".preview-order-btn");
         if (prevBtn) {
-          const found = orders.find((o) => String(o.id) === String(prevBtn.getAttribute("data-id")));
+          const found = getOrders().find((o) => String(o.id) === String(prevBtn.getAttribute("data-id")));
           if (found) prepareReceiptAndPreviews(found);
           return;
         }
 
         const doneBtn = e.target.closest(".status-order-btn");
         if (doneBtn) {
-          const found = orders.find((o) => String(o.id) === String(doneBtn.getAttribute("data-id")));
+          const list = getOrders();
+          const found = list.find((o) => String(o.id) === String(doneBtn.getAttribute("data-id")));
           if (found) {
             found.status = doneBtn.getAttribute("data-status") || "DONE";
-            saveOrders();
+            setOrders(list);
             renderOrders();
           }
+          return;
         }
+
+        const lockBtn = e.target.closest(".toggle-lock-btn");
+        if (lockBtn) {
+          const c = clients.find((x) => x.id === lockBtn.getAttribute("data-id"));
+          if (c) {
+            c.status = isClientBlocked(c) ? "ACTIVE" : "LOCKED";
+            if (c.status === "ACTIVE" && (!c.expiry || c.expiry < todayIso())) {
+              const d = new Date();
+              d.setDate(d.getDate() + 30);
+              c.expiry = d.toISOString().slice(0, 10);
+            }
+            saveClients();
+            renderClientSelector();
+            renderAdminDashboard();
+          }
+          return;
+        }
+
+        const renewBtn = e.target.closest(".renew-30-btn");
+        if (renewBtn) {
+          const c = clients.find((x) => x.id === renewBtn.getAttribute("data-id"));
+          if (c) {
+            const base = (c.expiry && c.expiry >= todayIso()) ? new Date(c.expiry) : new Date();
+            base.setDate(base.getDate() + 30);
+            c.expiry = base.toISOString().slice(0, 10);
+            c.status = "ACTIVE";
+            saveClients();
+            renderClientSelector();
+            renderAdminDashboard();
+          }
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        if (e.target.classList.contains("client-exp-input")) {
+          const c = clients.find((x) => x.id === e.target.getAttribute("data-id"));
+          if (c) {
+            c.expiry = e.target.value;
+            c.status = (c.expiry && c.expiry >= todayIso()) ? "ACTIVE" : "EXPIRED";
+            saveClients();
+            renderClientSelector();
+            renderAdminDashboard();
+          }
+        }
+      });
+
+      document.getElementById("clientSelect").addEventListener("change", (e) => {
+        activeClientId = e.target.value;
+        saveClients();
+        cart = [];
+        renderCart();
+        applySubscriptionAccess();
+        renderOrders();
+        renderReports();
+        renderMonthArchive();
+      });
+
+      document.getElementById("btnModeToggle").addEventListener("click", openAdminView);
+      document.getElementById("btnLockAdminLogin").addEventListener("click", openAdminView);
+      document.getElementById("btnBackToPos").addEventListener("click", () => switchTab("orderTab"));
+
+      document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+        const pass = document.getElementById("adminPassInput").value;
+        if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+          isAdminLoggedIn = true;
+          localStorage.setItem("bfc_admin_auth_v2", "1");
+          document.getElementById("adminAuthMsg").textContent = "";
+          openAdminView();
+        } else {
+          document.getElementById("adminAuthMsg").textContent = "Galat Email ya Password. Dobara check karein.";
+        }
+      });
+
+      document.getElementById("btnAdminLogout").addEventListener("click", () => {
+        isAdminLoggedIn = false;
+        localStorage.removeItem("bfc_admin_auth_v2");
+        switchTab("orderTab");
+      });
+
+      document.getElementById("addClientForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("newClientName").value.trim();
+        const plan = document.getElementById("newClientPlan").value.trim() || "Monthly Pro";
+        const fee = Number(document.getElementById("newClientFee").value || 0);
+        const expiry = document.getElementById("newClientExpiry").value || todayIso();
+        const status = document.getElementById("newClientStatus").value;
+        if (!name) return;
+
+        const newClient = {
+          id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4),
+          name,
+          plan,
+          fee,
+          expiry,
+          status
+        };
+        clients.push(newClient);
+        activeClientId = newClient.id;
+        saveClients();
+        e.target.reset();
+        document.getElementById("newClientPlan").value = "Monthly Pro";
+        document.getElementById("newClientFee").value = "5500";
+        renderClientSelector();
+        renderAdminDashboard();
       });
 
       document.getElementById("btnPlaceOrder").addEventListener("click", placeOrder);
@@ -909,12 +1373,8 @@
       document.getElementById("filterSetupSelect").addEventListener("change", renderOrders);
       document.getElementById("btnPrintPage").addEventListener("click", () => window.print());
       document.getElementById("btnPrintClosing").addEventListener("click", () => window.print());
-      document.getElementById("btnResetDay").addEventListener("click", () => {
-        orders = [];
-        saveOrders();
-        renderOrders();
-        renderReports();
-      });
+      document.getElementById("btnSaveAndCloseDay").addEventListener("click", saveDayToMonthArchive);
+      document.getElementById("monthFilterInput").addEventListener("change", renderMonthArchive);
 
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
@@ -930,12 +1390,19 @@
         }
       });
 
+      const defaultExp = new Date();
+      defaultExp.setDate(defaultExp.getDate() + 30);
+      document.getElementById("newClientExpiry").value = defaultExp.toISOString().slice(0, 10);
+
+      renderClientSelector();
       initTables();
       renderCategories();
       renderMenu();
       renderCart();
       updateCartMeta();
+      applySubscriptionAccess();
       renderReports();
+      renderMonthArchive();
     })();
   </script>
 </body>
